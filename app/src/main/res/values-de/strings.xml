@@ -1,12 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">freemapper transfer</string>
+    <string name="connect_title">Mit dem Desktop verbinden</string>
+    <string name="connect_text">Starte am Desktop „freemapper share“. Dort erscheint ein Code zum Scannen. Beide Geräte müssen im selben Netz sein.</string>
     <string name="scan">Code scannen</string>
     <string name="scan_prompt">Kamera auf den Code am Desktop richten</string>
-    <string name="address_hint">Oder Adresse eingeben, etwa 192.168.178.23:8770</string>
+    <string name="type_title">Ohne Kamera</string>
+    <string name="address">Adresse vom Desktop</string>
+    <string name="address_example">Zum Beispiel 192.168.178.23:8770</string>
     <string name="check">Adresse prüfen</string>
-    <string name="found">Erkannt: Rechner %1$s, Port %2$d</string>
-    <string name="found_no_token">Erkannt: Rechner %1$s, Port %2$d (eingegeben, ohne Zugangsschlüssel)</string>
-    <string name="not_freemapper">Das ist keine freemapper-Adresse: %1$s</string>
-    <string name="cancelled">Scan abgebrochen, oder die Kamera ist nicht erlaubt.</string>
+    <string name="found">Code gelesen. Der Desktop hat die Adresse %1$s, Port %2$d.</string>
+    <string name="found_typed">Die Adresse ist gültig: %1$s, Port %2$d.</string>
+    <string name="not_scanned">Dieser Code stammt nicht von freemapper. Scanne den Code, den „freemapper share“ zeigt.</string>
+    <string name="not_typed">Das ist keine Adresse in deinem Netz. Sie besteht aus vier Zahlen und einem Port, etwa 192.168.178.23:8770.</string>
+    <string name="cancelled">Es wurde kein Code gelesen. Blieb die Kamera dunkel, erlaube sie in den Android-Einstellungen dieser App.</string>
 </resources>
