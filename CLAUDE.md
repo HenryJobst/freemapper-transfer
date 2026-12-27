@@ -18,7 +18,8 @@ and the plan are in freemapper under `docs/superpowers/` (2026-12-27, transfer).
 - `./gradlew ktlintCheck lintDebug testDebugUnitTest` and `scripts/check.sh` must pass; lefthook and CI run them (ADR
   0005). `./gradlew ktlintFormat` formats, `scripts/check.sh tests --fix` and `scripts/badges.sh` rewrite the numbers.
 - Dependencies are at least two weeks old and verified (ADR 0004). After a change of a version run
-  `./gradlew --write-verification-metadata sha256 ktlintCheck lintDebug testDebugUnitTest assembleDebug`. It adds only
+  `GRADLE_USER_HOME=$(mktemp -d) ./gradlew --write-verification-metadata sha256 ktlintCheck lintDebug testDebugUnitTest assembleDebug`. With the
+  usual cache Gradle leaves out files it already has, and CI fails. The command adds only
   the `aapt2` of your own system; the ones for Linux, macOS and Windows must all stand in the file.
 - Never change the application id `de.freemapper.transfer`. The signing key never enters the repository.
 - Commits: Conventional Commits in English, small logical units. One branch and pull request per larger group.
