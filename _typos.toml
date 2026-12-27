@@ -1,0 +1,5 @@
+# Spelling of the English documents (typos, see `scripts/check.sh typos`). A real misspelling is fixed in the
+# text. The entries below are technical terms the dictionary does not know.
+
+[default.extend-words]
+IOF = "IOF"

@@ -1,0 +1,11 @@
+name: Wunsch / Feature request
+description: Eine Idee oder etwas, das beim Übertragen fehlt. / An idea, or something that is missing when you transfer a map.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: wish
+    attributes:
+      label: Was soll freemapper-transfer können? / What should freemapper-transfer do?
+      description: Wofür brauchst du es? / What do you need it for?
+    validations:
+      required: true

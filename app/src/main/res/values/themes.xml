@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Transfer" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/orange</item>
+        <item name="colorOnPrimary">@color/on_orange</item>
+        <item name="android:colorBackground">@color/ground</item>
+        <item name="colorOnBackground">@color/ink</item>
+        <item name="colorSurface">@color/ground</item>
+        <item name="colorOnSurface">@color/ink</item>
+        <item name="colorOnSurfaceVariant">@color/label</item>
+        <item name="colorSurfaceContainer">@color/bar</item>
+        <item name="colorOutline">@color/field_edge</item>
+        <item name="colorOutlineVariant">@color/rule</item>
+        <item name="colorError">@color/error</item>
+        <item name="colorOnError">@color/on_error</item>
+        <item name="shapeAppearanceCornerExtraSmall">@style/Shape.Transfer</item>
+    </style>
+    <style name="Shape.Transfer" parent="ShapeAppearance.Material3.Corner.ExtraSmall">
+        <item name="cornerSize">4dp</item>
+    </style>
+    <style name="Button.Primary" parent="Widget.Material3.Button.Icon">
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textAppearance">?textAppearanceTitleMedium</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="shapeAppearance">@style/Shape.Transfer</item>
+    </style>
+    <style name="Button.Secondary" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textAppearance">?textAppearanceTitleMedium</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:textColor">?colorOnSurface</item>
+        <item name="strokeColor">?colorOnSurface</item>
+        <item name="shapeAppearance">@style/Shape.Transfer</item>
+    </style>
+</resources>

@@ -1,0 +1,16 @@
+# Secret scanning of the history and the working tree (gitleaks, ADR 0005).
+#
+# `scripts/check.sh secrets` and the CI job run `gitleaks git` with `--redact`,
+# so a finding names the rule and the file, never the value.
+#
+# The default rule set of the pinned release is the base. An allowlist entry is
+# a decision: name the file pattern and say why it holds no secret.
+
+[extend]
+useDefault = true
+
+# The made-up token of the unit tests: the sixteen hexadecimal digits in order, twice.
+[[allowlists]]
+description = "Example token of the unit tests"
+paths = ['''app/src/test/.*\.kt''']
+regexes = ['''^(0123456789abcdef){2}$''']

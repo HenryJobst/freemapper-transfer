@@ -1,0 +1,18 @@
+# Every version in one place. At least two weeks old when it is raised (ADR 0004).
+[versions]
+agp = "9.5.3"
+activity = "1.10.1"
+junit = "4.13.2"
+ktlint = "1.8.0"
+material = "1.14.0"
+zxing-embedded = "4.3.0"
+
+[libraries]
+activity = { module = "androidx.activity:activity", version.ref = "activity" }
+junit = { module = "junit:junit", version.ref = "junit" }
+ktlint-cli = { module = "com.pinterest.ktlint:ktlint-cli", version.ref = "ktlint" }
+material = { module = "com.google.android.material:material", version.ref = "material" }
+zxing-embedded = { module = "com.journeyapps:zxing-android-embedded", version.ref = "zxing-embedded" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }

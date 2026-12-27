@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ground">#10171E</color>
+    <color name="ink">#E8EEF3</color>
+    <color name="rule">#2A3744</color>
+    <color name="bar">#1C2733</color>
+    <color name="orange">#FF8A3D</color>
+    <color name="on_orange">#10171E</color>
+    <color name="head">#0A0F14</color>
+    <color name="label">#9AA8B5</color>
+    <color name="field_edge">#6D7E8E</color>
+    <color name="error">#FF8A80</color>
+    <color name="on_error">#10171E</color>
+    <color name="info">#5AA9E6</color>
+</resources>

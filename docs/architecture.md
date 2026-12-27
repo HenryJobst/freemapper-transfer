@@ -1,0 +1,258 @@
+# Architecture of freemapper-transfer
+
+This document follows the [arc42](https://arc42.org) template, version 8. The app is in development: parts marked
+*planned* are designed but not built. Decisions are in the [ADRs](adr/README.md), terms in the [glossary](glossary.md).
+
+## 1. Introduction and goals
+
+A mapper makes a base map with [freemapper](https://github.com/HenryJobst/freemapper) on the desktop, corrects it in the
+terrain with OpenOrienteering Mapper (OOM) on an Android tablet and goes on in OOM on the desktop. The app carries the
+project to the tablet and the changed files back.
+
+### Requirements
+
+| Requirement | State |
+|---|---|
+| Connect to the desktop by scanning a QR code, or by typing address and six-digit code | address built, code planned |
+| Fetch a project with all its templates into the folder where OOM finds it | planned |
+| Send back only the files that changed | planned |
+| Offer to delete an older copy of a project once everything in it is sent | planned |
+| Say when a newer release exists | planned |
+
+Drawing, merging parallel edits, a cloud and an iPad version are out of scope.
+
+### Quality goals
+
+| Priority | Goal | Meaning here |
+|---|---|---|
+| 1 | No work is lost | A map drawn in the terrain survives an aborted transfer, a second fetch and a map changed on both sides. |
+| 2 | Comfort | No typing when the scanner works; no unpacking or moving of files. |
+| 3 | Privacy | Project data goes only to the person's own desktop, in the local network. |
+| 4 | Little upkeep | Few libraries and little code. If the app is given up, the browser way still works. |
+
+### Stakeholders
+
+| Who | Expectation |
+|---|---|
+| Mappers and coaches | Take a map into the terrain and back without knowing about files and folders. |
+| Maintainer of the suite | One protocol, the same rules and gates as in the other repositories. |
+| Contributors | Build and test without a device; add a language with one file. |
+
+## 2. Constraints
+
+- OOM's Android build reads maps from the folder `OOMapper` in the shared storage. The app cannot make OOM open a
+  certain file; it can only start OOM.
+- Android gives apps no direct access to other apps' files. The person grants the folder through the Storage Access
+  Framework ([ADR 0007](adr/0007-the-folder-oomapper-through-the-storage-access-framework.md)).
+- Android 8 (API 26) or newer, no Google services ([ADR 0002](adr/0002-kotlin-and-material-components.md)).
+- The application id `de.freemapper.transfer` and the signing key cannot change after the first release.
+- Dependencies are at least two weeks old and verified
+  ([ADR 0004](adr/0004-dependencies-two-weeks-old-and-pinned.md)).
+- License AGPL-3.0-or-later. Code and technical documents are English, texts for users German and English
+  ([ADR 0003](adr/0003-glossary-first-english-code-bilingual-docs.md)).
+
+## 3. Context and scope
+
+```mermaid
+flowchart LR
+    person([Mapper])
+    subgraph tablet[Android tablet]
+        app[freemapper-transfer]
+        folder[(Folder OOMapper)]
+        oom[OpenOrienteering Mapper]
+    end
+    subgraph desktop[Desktop]
+        share[freemapper share]
+        project[(Project folder)]
+    end
+    github[GitHub releases]
+    person -->|scans, taps| app
+    person -->|draws| oom
+    app <-->|HTTP in the local network| share
+    app <-->|Storage Access Framework| folder
+    oom <-->|reads and saves maps| folder
+    share <--> project
+    app -.->|planned: is there a newer release?| github
+```
+
+| Neighbour | Exchange | State |
+|---|---|---|
+| `freemapper share` | Protocol version 1 over HTTP: `GET info`, `GET file/<path>` and `POST return` below the token, `POST /code` outside it. Its reference will be `docs/transfer-protocol.md` in freemapper. | planned on both sides |
+| Folder `OOMapper` | Files of the project, read and written through the granted folder | planned; proved with a prototype |
+| OOM | Shares only the folder with the app | exists |
+| GitHub releases | One question a day for a newer version; can be switched off and sends no project data | planned |
+| Camera | Picture of the QR code, read on the device | built |
+
+## 4. Solution strategy
+
+| Goal | Approach |
+|---|---|
+| No work is lost | The app writes every fetch into a new folder and never writes into a folder again. The desktop keeps every return before it applies it, and compares checksums before it replaces a file. |
+| Comfort | The QR code holds address and token. The scanner is part of the app, because the camera app of the test tablet did not react to the code ([ADR 0006](adr/0006-scanner-in-the-app.md)). |
+| Privacy | The app accepts only addresses of the local network. No account, no server on the internet. |
+| Little upkeep | Decisions about files are made on the desktop, where freemapper already has project lock, backups and path checks. The app holds as little logic as possible, free of Android classes so that unit tests reach it. |
+
+## 5. Building block view
+
+```mermaid
+flowchart TB
+    subgraph screens[Android classes]
+        main[MainActivity]
+        scanner[CaptureActivity<br/>zxing-android-embedded]
+        folder[Folder<br/>planned]
+    end
+    subgraph logic[Logic without Android]
+        address[ShareAddress]
+        protocol[Protocol<br/>planned]
+        projects[Projects<br/>planned]
+        transfer[Transfer<br/>planned]
+    end
+    main --> scanner
+    main --> address
+    main --> transfer
+    transfer --> protocol
+    transfer --> projects
+    transfer --> folder
+    protocol --> address
+```
+
+| Block | Responsibility | State |
+|---|---|---|
+| `MainActivity` | The start screen: scan, type, show the result | built |
+| `CaptureActivity` | Camera picture and reading of the code; comes from the library | built |
+| `ShareAddress` | Reads a scanned link or a typed address and refuses everything outside a local network | built |
+| `Protocol` | Requests and answers of protocol version 1 | planned |
+| `Projects` | Fetched projects with base and last content sent per file; decides what is unsent | planned |
+| `Transfer` | The course of a fetch and of a return | planned |
+| `Folder` | Files in `OOMapper` through the Storage Access Framework; `Transfer` sees it as an interface | planned |
+
+All code is in the module `app`, package `de.freemapper.transfer`.
+
+## 6. Runtime view
+
+### Connect (built)
+
+`MainActivity` starts the scanner. `ShareAddress.parse` checks the text of the code. It returns host, port and token,
+or nothing when the text is not a link of `freemapper share` in a local network. A typed address goes the same way but
+has no token; the six-digit code will be exchanged for one (planned).
+
+### Fetch (planned)
+
+```mermaid
+sequenceDiagram
+    participant A as App
+    participant D as freemapper share
+    participant O as Folder OOMapper
+    A->>D: GET info
+    D-->>A: protocol, project id, files with size and SHA-256
+    A->>O: new folder, project or project-2 and so on
+    loop every file
+        alt already on the tablet, unchanged
+            A->>O: copy from the older folder
+        else
+            A->>D: GET file
+            D-->>A: content
+            A->>O: write
+        end
+        A->>A: compare SHA-256
+    end
+    A->>A: remember the base of every file
+```
+
+If the connection breaks, the app removes the unfinished folder and says so. Older folders stay as they are.
+
+### Send back (planned)
+
+```mermaid
+sequenceDiagram
+    participant A as App
+    participant D as freemapper share
+    participant P as Project folder
+    A->>A: find files that differ from base and last sent
+    A->>D: POST return, ZIP with return.json
+    D->>P: keep all of it in returns/
+    D->>P: apply under the project lock
+    D-->>A: result per file
+    A->>A: remember what was sent and the new bases
+```
+
+A file that also changed on the desktop is not replaced. The desktop stores the version of the tablet beside it, and
+the mapper merges the two in OOM.
+
+## 7. Deployment view
+
+The app is one APK. The person installs it once on the tablet; the desktop needs only freemapper. Both must be in the
+same network, at home or on a hotspot.
+
+| Where | What |
+|---|---|
+| Tablet | The APK. Its own storage will hold the list of projects with bases and what was sent. It is left out of Android's backups. |
+| Tablet, shared storage | The project folders in `OOMapper`. They stay when the app is removed. |
+| Desktop | `freemapper share <dir>`, preferred port 8770 or the next free one (planned) |
+| GitHub | Source, CI and, after the first release, the signed APK |
+
+CI builds a debug APK on Linux and runs format, lint, unit tests and the gates of `scripts/check.sh`
+([ADR 0005](adr/0005-housekeeping-gates.md)). The first release will come from a workflow that waits for the
+maintainer's approval.
+
+## 8. Crosscutting concepts
+
+### Security
+
+HTTP in the local network is not encrypted, so the manual will advise a home network or the person's own hotspot. The
+token, 32 hexadecimal digits, is in the address and is valid while the share runs. The app shows host and port and
+never the token. Addresses outside the private and link-local ranges are refused, so a foreign QR code cannot send the
+app to the internet.
+
+### Checksums
+
+Each file has a base: its SHA-256 at the fetch. The app compares it with the file to find what is unsent. The desktop
+compares it with its own file to find what changed there.
+
+### Errors
+
+Logic returns a result or null; the screen turns it into a sentence that says what to do. No text for users stands in
+the code. All of them are in `res/values` and `res/values-de`, and `scripts/check.sh languages` compares the two.
+
+### Look
+
+Material 3 decides the structure, the suite's signage look the colours and pictograms
+([ADR 0008](adr/0008-the-signage-look-on-material-3.md), [DESIGN.md](../DESIGN.md)).
+
+### Tests
+
+Unit tests run on the desktop without a device. Screens are checked by eye in the emulator, in light and dark, with
+large type and in both languages. A round trip with a real project on a tablet precedes a release.
+
+## 9. Architecture decisions
+
+The [index of the ADRs](adr/README.md#index) lists them all. Two shape the structure most: the app only transfers
+([ADR 0001](adr/0001-a-companion-app-for-the-transfer.md)), and it reaches the maps through the granted folder
+([ADR 0007](adr/0007-the-folder-oomapper-through-the-storage-access-framework.md)).
+
+## 10. Quality requirements
+
+| Goal | Scenario | Expected |
+|---|---|---|
+| No work is lost | The connection breaks in the middle of a fetch. | The unfinished folder is gone, older ones are untouched, the fetch can be repeated. |
+| No work is lost | The person fetches again while OOM has the old map open. | The new state is in a folder of its own. OOM saves into the old one. |
+| No work is lost | The map changed on the tablet and on the desktop. | Both versions are in the project folder after the return. |
+| Comfort | The project is fetched a second time. | Unchanged files are copied on the tablet and not loaded again. |
+| Comfort | The tablet has no working camera. | Address and code can be typed. |
+| Privacy | A QR code holds an address on the internet. | The app refuses it and sends nothing. |
+| Little upkeep | App and desktop have different protocol versions. | Both say which of the two must be updated. |
+
+## 11. Risks and technical debt
+
+| Risk or debt | Effect | What is done |
+|---|---|---|
+| OOM reaches its files in an old way that Android may close | The app could not help any more | None possible here; it depends on OOM |
+| `zxing-android-embedded` had its last release in 2021 | A new Android version may break the scanner | Only one call uses it; typing remains |
+| Google asks developers outside Google Play to register, worldwide planned for 2027 | Installing from GitHub may become harder | The maintainer decides before the first release |
+| Loss of the signing key | No update can be installed over the old app | Backup kept by the maintainer (planned) |
+| Transfer without encryption | Someone in the same network could read along | Token, and advice in the manual (planned) |
+| No coverage or complexity gate yet | A gap in the tests is not reported | Coverage comes with the transfer logic ([ADR 0005](adr/0005-housekeeping-gates.md)) |
+
+## 12. Glossary
+
+The terms are in [glossary.md](glossary.md), in German and English.
