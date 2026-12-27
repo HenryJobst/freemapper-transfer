@@ -17,6 +17,8 @@ and the plan are in freemapper under `docs/superpowers/` (2026-12-27, transfer).
   one in the emulator before it is done.
 - `./gradlew ktlintCheck lintDebug testDebugUnitTest` and `scripts/check.sh` must pass; lefthook and CI run them (ADR
   0005). `./gradlew ktlintFormat` formats, `scripts/check.sh tests --fix` and `scripts/badges.sh` rewrite the numbers.
+- A changed screen gets new pictures in `docs/manual/images/`, German and English; the README shows `connect-*.webp`.
+- Do not edit the block between the `claude-cost` markers by hand (ADR 0010).
 - Dependencies are at least two weeks old and verified (ADR 0004). After a change of a version run
   `GRADLE_USER_HOME=$(mktemp -d) ./gradlew --write-verification-metadata sha256 ktlintCheck lintDebug testDebugUnitTest assembleDebug`. With the
   usual cache Gradle leaves out files it already has, and CI fails. The command adds only

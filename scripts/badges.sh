@@ -15,16 +15,33 @@ sdk=$(sed -n 's/.*minSdk = //p' app/build.gradle.kts)
 repo=https://github.com/HenryJobst/freemapper-transfer
 shields=https://img.shields.io
 
+# Below 1000 the exact number, above it rounded down, so that not every commit changes the badge.
+lines=$(git ls-files --cached --others --exclude-standard '*.kt' '*.kts' | tr '\n' '\0' | xargs -0 cat | wc -l | tr -d ' ')
+if [ "$lines" -ge 1000 ]; then lines="$((lines / 1000))k%2B"; else lines="$((lines / 100 * 100))%2B"; fi
+
+# shields.io has no version to show before the first release.
+released=$(grep -cE '^## \[[0-9]' CHANGELOG.md || true)
+
 block() {
-  local licence=$1
-  printf '%s\n' \
-    "[![CI]($shields/github/actions/workflow/status/HenryJobst/freemapper-transfer/ci.yml?branch=main&label=CI)]($repo/actions/workflows/ci.yml) [![Tests]($shields/badge/Tests-$tests-blue)](docs/tests.json) [![Hygiene]($shields/badge/Hygiene-$checks-brightgreen)](scripts/check.sh) [![ADRs]($shields/badge/ADRs-$decisions-blue)](docs/adr/README.md) [![Android]($shields/badge/Android-8%2B-blue)](app/build.gradle.kts) [![$licence]($shields/badge/$licence-AGPL--3.0--or--later-blue)](LICENSE)"
+  local licence=$1 version=$2 downloads=$3 file=$4 live=""
+  [ "$released" = 0 ] ||
+    live="[![$version]($shields/github/v/release/HenryJobst/freemapper-transfer?label=$version)]($repo/releases/latest) "
+  live+="[![$downloads]($shields/endpoint?url=https://raw.githubusercontent.com/HenryJobst/freemapper-transfer/badges/$file)]($repo/releases)"
+  live+=" [![Commits]($shields/github/commit-activity/t/HenryJobst/freemapper-transfer?label=Commits)]($repo/commits/main)"
+  live+=" [![CI]($shields/github/actions/workflow/status/HenryJobst/freemapper-transfer/ci.yml?branch=main&label=CI)]($repo/actions/workflows/ci.yml)"
+  printf '%s\n' "$live" "" \
+    "[![Tests]($shields/badge/Tests-$tests-blue)](docs/tests.json) [![Kotlin LoC]($shields/badge/Kotlin_LoC-$lines-blue)](app/src) [![Hygiene]($shields/badge/Hygiene-$checks-brightgreen)](scripts/check.sh)" "" \
+    "[![Android]($shields/badge/Android-8%2B-blue)](app/build.gradle.kts) [![ADRs]($shields/badge/ADRs-$decisions-blue)](docs/adr/README.md) [![$licence]($shields/badge/$licence-AGPL--3.0--or--later-blue)](LICENSE)"
 }
 
 failed=0
 for document in README.md README.en.md; do
-  [ "$document" = README.md ] && licence=Lizenz || licence=License
-  new=$(BLOCK=$(block "$licence") awk '
+  if [ "$document" = README.md ]; then
+    names=(Lizenz Version Downloads downloads.json)
+  else
+    names=(License version downloads downloads.en.json)
+  fi
+  new=$(BLOCK=$(block "${names[@]}") awk '
     /<!-- badges:start -->/ { print; print ENVIRON["BLOCK"]; skip = 1; next }
     /<!-- badges:end -->/ { skip = 0 }
     !skip' "$document")
