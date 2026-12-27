@@ -3,4 +3,8 @@ build/
 local.properties
 .kotlin/
 .idea/
+.DS_Store
+.worktrees/
+.superpowers/
 *.jks
+*.keystore

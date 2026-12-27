@@ -25,15 +25,16 @@ class MainActivity : AppCompatActivity() {
     private var notice: String? = null
     private var good = false
 
-    private val scan = registerForActivityResult(ScanContract()) { answer ->
-        val text = answer.contents
-        val found = text?.let(ShareAddress::parse)
-        when {
-            text == null -> show(getString(R.string.cancelled), false)
-            found?.token == null -> show(getString(R.string.not_scanned), false)
-            else -> show(getString(R.string.found, found.host, found.port), true)
+    private val scan =
+        registerForActivityResult(ScanContract()) { answer ->
+            val text = answer.contents
+            val found = text?.let(ShareAddress::parse)
+            when {
+                text == null -> show(getString(R.string.cancelled), false)
+                found?.token == null -> show(getString(R.string.not_scanned), false)
+                else -> show(getString(R.string.found, found.host, found.port), true)
+            }
         }
-    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT))
@@ -66,7 +67,8 @@ class MainActivity : AppCompatActivity() {
         // The keyboard would cover the answer.
         WindowCompat.getInsetsController(window, window.decorView).hide(WindowInsetsCompat.Type.ime())
         val found = ShareAddress.parse(findViewById<EditText>(R.id.address).text.toString())
-        findViewById<TextInputLayout>(R.id.address_box).error = if (found == null) getString(R.string.not_typed) else null
+        findViewById<TextInputLayout>(R.id.address_box).error =
+            if (found == null) getString(R.string.not_typed) else null
         if (found != null) show(getString(R.string.found_typed, found.host, found.port), true) else hide()
     }
 
@@ -83,7 +85,10 @@ class MainActivity : AppCompatActivity() {
         findViewById<View>(R.id.notice).visibility = View.GONE
     }
 
-    private fun show(text: String, isGood: Boolean) {
+    private fun show(
+        text: String,
+        isGood: Boolean,
+    ) {
         notice = text
         good = isGood
         findViewById<TextView>(R.id.notice_text).text = text

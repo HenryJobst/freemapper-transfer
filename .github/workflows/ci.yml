@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  # The tools of scripts/check.sh, pinned as in the other programs of the suite (ADR 0005).
+  TYPOS_VERSION: "1.52.2"
+  TYPOS_SHA256: "3b13d1291281d39d01822e54035636487a7a0f228e70097899b1e33aeb0e7e93"
+  LYCHEE_VERSION: "0.24.2"
+  LYCHEE_SHA256: "1f4e0ef7f6554a6ed33dd7ac144fb2e1bbed98598e7af973042fc5cd43951c9a"
+  GITLEAKS_VERSION: "8.30.1"
+  GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    steps:
+      # Actions pinned to commits; the comment names the release.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      - run: ./gradlew ktlintCheck lintDebug testDebugUnitTest assembleDebug
+
+  hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # gitleaks walks the whole history, not only the working tree.
+          fetch-depth: 0
+      - name: Install the tools
+        run: |
+          set -eu
+          bin="$HOME/.local/bin"
+          mkdir -p "$bin"
+          fetch() {
+            curl -sSfL "$1" -o "/tmp/$3"
+            echo "$2  /tmp/$3" | sha256sum -c -
+          }
+          fetch "https://github.com/crate-ci/typos/releases/download/v${TYPOS_VERSION}/typos-v${TYPOS_VERSION}-x86_64-unknown-linux-musl.tar.gz" "$TYPOS_SHA256" typos.tar.gz
+          tar -xzf /tmp/typos.tar.gz -C "$bin" ./typos
+          fetch "https://github.com/lycheeverse/lychee/releases/download/lychee-v${LYCHEE_VERSION}/lychee-x86_64-unknown-linux-gnu.tar.gz" "$LYCHEE_SHA256" lychee.tar.gz
+          tar -xzf /tmp/lychee.tar.gz -C "$bin" --strip-components=1 lychee-x86_64-unknown-linux-gnu/lychee
+          fetch "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" "$GITLEAKS_SHA256" gitleaks.tar.gz
+          tar -xzf /tmp/gitleaks.tar.gz -C "$bin" gitleaks
+          echo "$bin" >> "$GITHUB_PATH"
+      - run: scripts/check.sh
+      - run: scripts/check.sh secrets

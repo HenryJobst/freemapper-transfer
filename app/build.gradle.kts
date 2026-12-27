@@ -1,4 +1,8 @@
-plugins { id("com.android.application") }
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+plugins {
+    alias(libs.plugins.android.application)
+}
 
 android {
     namespace = "de.freemapper.transfer"
@@ -11,11 +15,21 @@ android {
         versionCode = 1
         versionName = "0.1.0"
     }
+    lint {
+        warningsAsErrors = true
+        checkDependencies = true
+        // New versions are raised by hand and two weeks old at least (ADR 0004).
+        disable += setOf("AndroidGradlePluginVersion", "GradleDependency", "NewerVersionAvailable", "OldTargetApi")
+    }
+}
+
+kotlin {
+    compilerOptions { allWarningsAsErrors = true }
 }
 
 dependencies {
-    implementation("com.google.android.material:material:1.14.0")
-    implementation("androidx.activity:activity:1.10.1")
-    implementation("com.journeyapps:zxing-android-embedded:4.3.0")
-    testImplementation("junit:junit:4.13.2")
+    implementation(libs.activity)
+    implementation(libs.material)
+    implementation(libs.zxing.embedded)
+    testImplementation(libs.junit)
 }

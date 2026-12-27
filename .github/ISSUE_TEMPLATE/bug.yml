@@ -1,0 +1,18 @@
+name: Fehler / Bug
+description: Etwas funktioniert nicht oder liefert ein falsches Ergebnis. / Something does not work or gives a wrong result.
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Versionen / Versions
+      description: Version der App, Android-Version und Gerät, Ausgabe von `freemapper --version`. / App version, Android version and device, output of `freemapper --version`.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Was ist passiert? / What happened?
+      description: Schritte, Meldung und was du erwartet hast. Adressen mit Zugangsschlüssel bitte weglassen. / Steps, message and what you expected. Please leave out addresses with an access key.
+    validations:
+      required: true

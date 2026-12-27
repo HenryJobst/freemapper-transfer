@@ -1,0 +1,15 @@
+pre-commit:
+  commands:
+    # Format and lint as in CI; the gates need no build (ADR 0005).
+    ktlint:
+      run: ./gradlew -q ktlintCheck
+    lint:
+      run: ./gradlew -q lintDebug
+    gates:
+      run: scripts/check.sh
+
+# The history scan costs more than a commit should wait for.
+pre-push:
+  commands:
+    secrets:
+      run: scripts/check.sh secrets
