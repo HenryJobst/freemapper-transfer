@@ -12,5 +12,7 @@ useDefault = true
 # The made-up token of the unit tests: the sixteen hexadecimal digits in order, twice.
 [[allowlists]]
 description = "Example token of the unit tests"
-paths = ['''app/src/test/.*\.kt''']
+# Both must hold; without this line gitleaks takes either and skips every test file.
+condition = "AND"
+paths = ['''^app/src/test/.*\.kt$''']
 regexes = ['''^(0123456789abcdef){2}$''']
