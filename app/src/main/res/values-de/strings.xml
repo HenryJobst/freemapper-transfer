@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">freemapper transfer</string>
+    <string name="scan">Code scannen</string>
+    <string name="scan_prompt">Kamera auf den Code am Desktop richten</string>
+    <string name="address_hint">Oder Adresse eingeben, etwa 192.168.178.23:8770</string>
+    <string name="check">Adresse prüfen</string>
+    <string name="found">Erkannt: Rechner %1$s, Port %2$d</string>
+    <string name="found_no_token">Erkannt: Rechner %1$s, Port %2$d (eingegeben, ohne Zugangsschlüssel)</string>
+    <string name="not_freemapper">Das ist keine freemapper-Adresse: %1$s</string>
+    <string name="cancelled">Scan abgebrochen, oder die Kamera ist nicht erlaubt.</string>
+</resources>
