@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="ground">#10171E</color>
-    <color name="surface">#161F28</color>
     <color name="ink">#E8EEF3</color>
     <color name="rule">#2A3744</color>
     <color name="bar">#1C2733</color>

@@ -2,7 +2,8 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
     <uses-feature android:name="android.hardware.camera" android:required="false" />
-    <application android:label="@string/app_name" android:allowBackup="false"
+    <application android:label="@string/app_name" android:allowBackup="false" android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules" android:icon="@mipmap/ic_launcher"
         android:theme="@style/Theme.Transfer">
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
@@ -12,6 +13,6 @@
         </activity>
         <!-- The library turns its scanner to landscape; here it follows the tablet. -->
         <activity android:name="com.journeyapps.barcodescanner.CaptureActivity"
-            android:screenOrientation="fullSensor" tools:replace="android:screenOrientation" />
+            tools:remove="android:screenOrientation" />
     </application>
 </manifest>
