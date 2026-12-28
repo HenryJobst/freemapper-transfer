@@ -4,7 +4,8 @@
 
 Die App holt ein Projekt von [freemapper](https://github.com/HenryJobst/freemapper) auf das Tablet und schickt deine
 Änderungen zurück. Gezeichnet wird in [OpenOrienteering Mapper](https://www.openorienteering.org/apps/mapper/), im
-Folgenden kurz Mapper.
+Folgenden kurz Mapper. Nur dafür ist die App gedacht. Die von freemapper erzeugte
+OCAD-Datei bearbeitest du mobil stattdessen mit der OCAD App weiter.
 
 ## Installieren
 

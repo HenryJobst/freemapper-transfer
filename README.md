@@ -38,6 +38,9 @@ Am Rechner braucht sie freemapper ab Version 0.40.0 mit dem Befehl `freemapper s
 Die App zeichnet nicht, führt gleichzeitige Änderungen nicht zusammen und braucht weder Cloud noch Google-Dienste.
 Eine Version für das iPad ist nicht geplant.
 
+Sie ist nur für die Weiterbearbeitung mit OpenOrienteering Mapper gedacht. Die von freemapper erzeugte
+OCAD-Datei bearbeitest du mobil stattdessen mit der OCAD App weiter.
+
 ## Bauen
 
 Nötig sind ein JDK ab Version 21 und das Android SDK 36.

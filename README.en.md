@@ -38,6 +38,9 @@ On the computer it needs freemapper 0.40.0 or newer with the command `freemapper
 The app does not draw or merge parallel changes, and it needs neither a cloud nor Google services. A version for the
 iPad is not planned.
 
+It is only for going on in OpenOrienteering Mapper. The generated OCAD file
+is edited on mobile devices with the OCAD App instead.
+
 ## Building
 
 You need a JDK 21 or newer and the Android SDK 36.
