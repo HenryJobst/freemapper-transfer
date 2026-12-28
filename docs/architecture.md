@@ -265,6 +265,8 @@ The [index of the ADRs](adr/README.md#index) lists them all. Two shape the struc
 | Google asks developers outside Google Play to register, worldwide planned for 2027 | Installing from GitHub may become harder | The maintainer decides before the first release |
 | Loss of the signing key | No update can be installed over the old app | Backup kept by the maintainer (planned) |
 | Transfer without encryption | Someone in the same network could read along | Token, and advice in the manual |
+| No foreground service: Android may cut the connection when the app is in the background | A transfer breaks off and has to be started again | The manual says to keep the app open |
+| The desktop's server has no limit on open connections | A device in the same network can keep the share from answering; no work is lost | [freemapper-core#39](https://github.com/HenryJobst/freemapper-core/issues/39) |
 | Coverage does not measure the Android classes, and there is no complexity gate | A mistake in the screens or in the granted folder is not reported | A look in the emulator and a round trip on a tablet before a release |
 
 ## 12. Glossary
