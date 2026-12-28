@@ -11,3 +11,4 @@ Hier stehen alle wichtigen Änderungen an freemapper-transfer, die neueste zuers
 
 - Die App liest die Adresse des Rechners aus einem QR-Code, mit eingebautem Scanner. Ohne Kamera lässt sie sich
   eintippen. Angenommen werden nur Adressen aus dem lokalen Netz.
+- README und Handbuch zeigen Bilder der App, die README außerdem Downloads, Codezeilen und KI-Aufwand.

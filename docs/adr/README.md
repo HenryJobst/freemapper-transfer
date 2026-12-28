@@ -47,3 +47,4 @@ Keep an ADR between 10 and 30 lines. Write it in English and use the terms from 
 | [0007](0007-the-folder-oomapper-through-the-storage-access-framework.md) | The folder OOMapper through the Storage Access Framework | Accepted | 2026-12-28 |
 | [0008](0008-the-signage-look-on-material-3.md) | The suite's signage look on Material 3 | Accepted | 2026-12-28 |
 | [0009](0009-architecture-described-with-arc42.md) | The architecture is described with arc42 | Accepted | 2026-12-28 |
+| [0010](0010-readme-badges-as-in-the-suite.md) | README badges and AI cost as in the suite | Accepted | 2026-12-28 |

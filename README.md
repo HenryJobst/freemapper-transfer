@@ -3,8 +3,21 @@
 [Website](https://freemapper.de) · [English version](README.en.md) · [Handbuch](docs/manual/de.md) · [Architektur](docs/architecture.md) · [Glossar](docs/glossary.md) · [Änderungen](CHANGELOG.md) · [Mitmachen](CONTRIBUTING.md)
 
 <!-- badges:start -->
-[![CI](https://img.shields.io/github/actions/workflow/status/HenryJobst/freemapper-transfer/ci.yml?branch=main&label=CI)](https://github.com/HenryJobst/freemapper-transfer/actions/workflows/ci.yml) [![Tests](https://img.shields.io/badge/Tests-4-blue)](docs/tests.json) [![Hygiene](https://img.shields.io/badge/Hygiene-10-brightgreen)](scripts/check.sh) [![ADRs](https://img.shields.io/badge/ADRs-9-blue)](docs/adr/README.md) [![Android](https://img.shields.io/badge/Android-8%2B-blue)](app/build.gradle.kts) [![Lizenz](https://img.shields.io/badge/Lizenz-AGPL--3.0--or--later-blue)](LICENSE)
+[![Downloads](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/HenryJobst/freemapper-transfer/badges/downloads.json)](https://github.com/HenryJobst/freemapper-transfer/releases) [![Commits](https://img.shields.io/github/commit-activity/t/HenryJobst/freemapper-transfer?label=Commits)](https://github.com/HenryJobst/freemapper-transfer/commits/main) [![CI](https://img.shields.io/github/actions/workflow/status/HenryJobst/freemapper-transfer/ci.yml?branch=main&label=CI)](https://github.com/HenryJobst/freemapper-transfer/actions/workflows/ci.yml)
+
+[![Tests](https://img.shields.io/badge/Tests-4-blue)](docs/tests.json) [![Kotlin LoC](https://img.shields.io/badge/Kotlin_LoC-200%2B-blue)](app/src) [![Hygiene](https://img.shields.io/badge/Hygiene-10-brightgreen)](scripts/check.sh)
+
+[![Android](https://img.shields.io/badge/Android-8%2B-blue)](app/build.gradle.kts) [![ADRs](https://img.shields.io/badge/ADRs-10-blue)](docs/adr/README.md) [![Lizenz](https://img.shields.io/badge/Lizenz-AGPL--3.0--or--later-blue)](LICENSE)
 <!-- badges:end -->
+
+<!-- claude-cost:start -->
+[![KI-Aufwand (Claude API): 0 $](https://img.shields.io/badge/KI--Aufwand%20%28Claude%20API%29-0%20%24-8A2BE2)](docs/ai-cost/history.csv)
+<!-- claude-cost:end -->
+[Was die Zahl bedeutet](docs/ai-cost/README.md). Die App entsteht bisher in Sitzungen, die in freemapper gestartet wurden; ihr Aufwand zählt dort mit.
+
+[![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/HenryJobst)
+
+<p align="center"><a href="docs/manual/de.md"><img src="docs/manual/images/connect-de.webp" alt="Startseite der App auf einem Tablet: Knopf zum Scannen des Codes, darunter ein Feld für die Adresse des Rechners" width="760"></a><br><sub>Die Startseite auf einem Tablet. Ein Klick öffnet das <a href="docs/manual/de.md">Handbuch</a>.</sub></p>
 
 freemapper-transfer ist eine Android-App. Sie holt ein Projekt von [freemapper](https://github.com/HenryJobst/freemapper)
 vom Rechner auf das Tablet und schickt die geänderten Dateien zurück. Im Gelände zeichnest du mit
