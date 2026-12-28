@@ -7,6 +7,10 @@ All notable changes to freemapper-transfer, newest first. The format follows
 
 ## [Unreleased]
 
+### Documentation
+
+- The README and the manual name the OCAD App as the way for everyone who maps in OCAD.
+
 ## [0.1.0] - 2026-12-28
 
 The first version.

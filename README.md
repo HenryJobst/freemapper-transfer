@@ -38,6 +38,10 @@ Am Rechner braucht sie freemapper ab Version 0.40.0 mit dem Befehl `freemapper s
 Die App zeichnet nicht, führt gleichzeitige Änderungen nicht zusammen und braucht weder Cloud noch Google-Dienste.
 Eine Version für das iPad ist nicht geplant.
 
+Kartierst du in OCAD, brauchst du diese App nicht: OCAD überträgt die Karte selbst in die OCAD App, die auch auf dem iPad
+läuft. Wie das mit einem Projekt von freemapper geht, steht in dessen
+[Handbuch](https://github.com/HenryJobst/freemapper/blob/main/docs/manual/de.md#im-gelände-mit-der-ocad-app).
+
 ## Bauen
 
 Nötig sind ein JDK ab Version 21 und das Android SDK 36.

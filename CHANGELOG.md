@@ -7,6 +7,10 @@ Hier stehen alle wichtigen Änderungen an freemapper-transfer, die neueste zuers
 
 ## [Unveröffentlicht]
 
+### Dokumentation
+
+- README und Handbuch nennen die OCAD App als Weg für alle, die in OCAD kartieren.
+
 ## [0.1.0] - 2026-12-28
 
 Die erste Version.

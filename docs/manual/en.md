@@ -5,6 +5,10 @@
 The app fetches a [freemapper](https://github.com/HenryJobst/freemapper) project to the tablet and sends your changes
 back. You draw in [OpenOrienteering Mapper](https://www.openorienteering.org/apps/mapper/), called Mapper below.
 
+Do you map in OCAD? Then use the OCAD App instead of this one; the
+[freemapper manual](https://github.com/HenryJobst/freemapper/blob/main/docs/manual/en.md#in-the-terrain-with-the-ocad-app)
+describes the way.
+
 ## Installing
 
 You need three programs:
