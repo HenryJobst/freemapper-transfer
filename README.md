@@ -5,9 +5,9 @@
 <!-- badges:start -->
 [![Downloads](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/HenryJobst/freemapper-transfer/badges/downloads.json)](https://github.com/HenryJobst/freemapper-transfer/releases) [![Commits](https://img.shields.io/github/commit-activity/t/HenryJobst/freemapper-transfer?label=Commits)](https://github.com/HenryJobst/freemapper-transfer/commits/main) [![CI](https://img.shields.io/github/actions/workflow/status/HenryJobst/freemapper-transfer/ci.yml?branch=main&label=CI)](https://github.com/HenryJobst/freemapper-transfer/actions/workflows/ci.yml)
 
-[![Tests](https://img.shields.io/badge/Tests-4-blue)](docs/tests.json) [![Kotlin LoC](https://img.shields.io/badge/Kotlin_LoC-200%2B-blue)](app/src) [![Hygiene](https://img.shields.io/badge/Hygiene-10-brightgreen)](scripts/check.sh)
+[![Tests](https://img.shields.io/badge/Tests-30-blue)](docs/tests.json) [![Kotlin LoC](https://img.shields.io/badge/Kotlin_LoC-2k%2B-blue)](app/src) [![Hygiene](https://img.shields.io/badge/Hygiene-11-brightgreen)](scripts/check.sh)
 
-[![Android](https://img.shields.io/badge/Android-8%2B-blue)](app/build.gradle.kts) [![ADRs](https://img.shields.io/badge/ADRs-10-blue)](docs/adr/README.md) [![Lizenz](https://img.shields.io/badge/Lizenz-AGPL--3.0--or--later-blue)](LICENSE)
+[![Android](https://img.shields.io/badge/Android-8%2B-blue)](app/build.gradle.kts) [![ADRs](https://img.shields.io/badge/ADRs-12-blue)](docs/adr/README.md) [![Lizenz](https://img.shields.io/badge/Lizenz-AGPL--3.0--or--later-blue)](LICENSE)
 <!-- badges:end -->
 
 <!-- claude-cost:start -->
@@ -25,12 +25,14 @@ vom Rechner auf das Tablet und schickt die geänderten Dateien zurück. Im Gelä
 
 ## Stand
 
-Die App ist in Entwicklung, eine Veröffentlichung gibt es noch nicht. Bisher liest sie die Adresse des Rechners aus
-einem QR-Code oder von der Tastatur. Es fehlen noch:
+Eine Veröffentlichung gibt es noch nicht; du kannst die App aber selbst bauen. Sie kann
 
-- das Projekt holen und in den Ordner `OOMapper` legen;
-- die geänderten Dateien zurückschicken;
-- die Gegenstelle am Rechner, der Befehl `freemapper share`.
+- sich per QR-Code oder mit Adresse und sechsstelligem Code mit dem Rechner verbinden;
+- das Projekt in den Ordner `OOMapper` holen, jedes Mal in einen neuen Unterordner;
+- nur die geänderten und neuen Dateien zurückschicken;
+- ein Projekt vom Tablet löschen, wenn alles davon auf dem Rechner ist.
+
+Am Rechner braucht sie den Befehl `freemapper share`, der mit der nächsten Version von freemapper kommt.
 
 Die App zeichnet nicht, führt gleichzeitige Änderungen nicht zusammen und braucht weder Cloud noch Google-Dienste.
 Eine Version für das iPad ist nicht geplant.

@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar android:id="@+id/head"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@color/head"
+        android:minHeight="?actionBarSize" android:theme="@style/Head" app:menu="@menu/main" app:title="@string/app_name"
+        app:titleTextColor="@android:color/white" />
+
+    <ScrollView android:id="@+id/scroll" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:clipToPadding="false">
+
+        <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+
+        <LinearLayout android:id="@+id/column" android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical"
+            android:padding="24dp" app:layout_constraintWidth_max="608dp" app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
+
+            <LinearLayout android:id="@+id/newer" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp" android:orientation="vertical" android:visibility="gone">
+                <TextView android:id="@+id/newer_text" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="0dp"
+                    android:textAppearance="?textAppearanceBodyLarge" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/newer_open" style="@style/Button.Secondary"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/newer_release_open" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/notice" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp" android:background="?colorSurfaceContainer" android:gravity="top"
+                android:orientation="horizontal" android:padding="16dp" android:visibility="gone">
+                <ImageView android:id="@+id/notice_icon" android:layout_width="24dp" android:layout_height="24dp"
+                    android:importantForAccessibility="no" />
+                <TextView android:id="@+id/notice_text" android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp" android:layout_weight="1" android:accessibilityLiveRegion="polite"
+                    android:textAppearance="?textAppearanceBodyLarge" android:textIsSelectable="true" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/working" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:visibility="gone">
+                <TextView android:id="@+id/working_text" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="0dp"
+                    android:textAppearance="?textAppearanceHeadlineSmall" android:accessibilityLiveRegion="polite" />
+                <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/progress"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp"
+                    app:indicatorColor="?colorOnSurface" app:trackColor="?colorOutlineVariant" app:trackThickness="8dp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/cancel" style="@style/Button.Secondary"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="@string/cancel" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/folder" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:visibility="gone">
+                <TextView android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="0dp"
+                    android:textAppearance="?textAppearanceHeadlineSmall" android:text="@string/folder_title" android:accessibilityHeading="true" tools:targetApi="28" />
+                <TextView android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                    android:textAppearance="?textAppearanceBodyLarge" android:text="@string/folder_text" android:textColor="?colorOnSurfaceVariant" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/folder_choose" style="@style/Button.Primary"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="@string/folder_choose" app:icon="@drawable/ic_folder" app:iconGravity="textStart" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/fetched" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:visibility="gone">
+                <TextView android:id="@+id/fetched_title" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="0dp"
+                    android:textAppearance="?textAppearanceHeadlineSmall" android:accessibilityLiveRegion="polite" android:accessibilityHeading="true" tools:targetApi="28" />
+                <TextView android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                    android:textAppearance="?textAppearanceBodyLarge" android:text="@string/fetched_text" android:textColor="?colorOnSurfaceVariant" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/open_mapper" style="@style/Button.Primary"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="@string/open_mapper" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/fetched_done" style="@style/Button.Secondary"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/done" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/shared" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:visibility="gone">
+                <TextView android:id="@+id/shared_title" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="0dp"
+                    android:textAppearance="?textAppearanceHeadlineSmall" android:accessibilityHeading="true" tools:targetApi="28" />
+                <TextView android:id="@+id/shared_text" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                    android:textAppearance="?textAppearanceBodyLarge" android:textColor="?colorOnSurfaceVariant" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/shared_first" style="@style/Button.Primary"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/shared_second" style="@style/Button.Secondary"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/fetch_again" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/disconnect" style="@style/Button.Text"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/disconnect" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/connect" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:visibility="gone">
+                <com.google.android.material.divider.MaterialDivider android:id="@+id/connect_rule"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="32dp"
+                    android:layout_marginBottom="24dp" />
+                <TextView android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="0dp"
+                    android:textAppearance="?textAppearanceHeadlineSmall" android:text="@string/connect_title" android:accessibilityHeading="true" tools:targetApi="28" />
+                <TextView android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                    android:textAppearance="?textAppearanceBodyLarge" android:text="@string/connect_text" android:textColor="?colorOnSurfaceVariant" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/scan" style="@style/Button.Primary"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="@string/scan" app:icon="@drawable/ic_scan" app:iconGravity="textStart" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/scan_second" style="@style/Button.Secondary"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="@string/scan" app:icon="@drawable/ic_scan" app:iconGravity="textStart" />
+                <TextView android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="32dp"
+                    android:textAppearance="?textAppearanceTitleMedium" android:text="@string/type_title" android:accessibilityHeading="true" tools:targetApi="28" />
+                <com.google.android.material.textfield.TextInputLayout android:id="@+id/address_box"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:theme="@style/Ink" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="12dp" android:hint="@string/address"
+                    app:helperText="@string/address_example"
+                    app:helperTextTextAppearance="?textAppearanceBodyMedium" app:errorTextAppearance="?textAppearanceBodyMedium">
+                    <com.google.android.material.textfield.TextInputEditText android:id="@+id/address"
+                        android:layout_width="match_parent" android:layout_height="wrap_content" android:imeOptions="actionNext"
+                        android:inputType="textUri" android:singleLine="true" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.textfield.TextInputLayout android:id="@+id/code_box"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:theme="@style/Ink" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="12dp" android:hint="@string/code"
+                    app:helperTextTextAppearance="?textAppearanceBodyMedium" app:errorTextAppearance="?textAppearanceBodyMedium">
+                    <com.google.android.material.textfield.TextInputEditText android:id="@+id/code"
+                        android:layout_width="match_parent" android:layout_height="wrap_content" android:imeOptions="actionDone"
+                        android:inputType="number" android:singleLine="true" android:maxLength="7" android:digits="0123456789 " />
+                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.button.MaterialButton android:id="@+id/type_connect" style="@style/Button.Secondary"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/connect" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/projects" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:visibility="gone">
+                <com.google.android.material.divider.MaterialDivider android:id="@+id/projects_rule"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="32dp"
+                    android:layout_marginBottom="24dp" />
+                <TextView android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="0dp"
+                    android:textAppearance="?textAppearanceTitleLarge" android:text="@string/projects_title" android:accessibilityHeading="true" tools:targetApi="28" />
+                <LinearLayout android:id="@+id/project_rows" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/projects_mapper" style="@style/Button.Secondary"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="@string/open_mapper" />
+            </LinearLayout>
+        </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+</LinearLayout>

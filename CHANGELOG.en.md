@@ -9,6 +9,10 @@ All notable changes to freemapper-transfer, newest first. The format follows
 
 ### Added
 
-- The app reads the address of the computer from a QR code with its own scanner. Without a camera you can type it. Only
+- The app fetches a project from the computer into the folder `OOMapper`, each time into a new subfolder, and checks every file.
+- It sends the changed and new files back and says what the computer did with them.
+- A project can be deleted from the tablet once all of it is on the computer.
+- Once a day it asks GitHub for a new version. The menu has a switch for that.
+- The app reads the address of the computer from a QR code with its own scanner. Without a camera you can type it together with the six-digit code. Only
   addresses of the local network are accepted.
 - README and manual show pictures of the app; the README also shows downloads, lines of code and AI cost.

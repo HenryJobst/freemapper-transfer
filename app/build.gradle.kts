@@ -15,6 +15,10 @@ android {
         versionCode = 1
         versionName = "0.1.0"
     }
+    // Coverage of the unit tests; scripts/check.sh coverage reads the report.
+    buildTypes { debug { enableUnitTestCoverage = true } }
+    testCoverage { jacocoVersion = "0.8.14" }
+    buildFeatures { viewBinding = true }
     lint {
         warningsAsErrors = true
         checkDependencies = true
@@ -31,5 +35,7 @@ dependencies {
     implementation(libs.activity)
     implementation(libs.material)
     implementation(libs.zxing.embedded)
+    // Android has these classes; the unit tests on the desktop do not.
+    testImplementation(libs.json)
     testImplementation(libs.junit)
 }

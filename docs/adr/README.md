@@ -48,3 +48,5 @@ Keep an ADR between 10 and 30 lines. Write it in English and use the terms from 
 | [0008](0008-the-signage-look-on-material-3.md) | The suite's signage look on Material 3 | Accepted | 2026-12-28 |
 | [0009](0009-architecture-described-with-arc42.md) | The architecture is described with arc42 | Accepted | 2026-12-28 |
 | [0010](0010-readme-badges-as-in-the-suite.md) | README badges and AI cost as in the suite | Accepted | 2026-12-28 |
+| [0011](0011-what-counts-as-sent.md) | What counts as sent | Accepted | 2026-12-28 |
+| [0012](0012-a-limit-for-the-coverage-of-the-logic.md) | A limit for the coverage of the logic | Accepted | 2026-12-28 |

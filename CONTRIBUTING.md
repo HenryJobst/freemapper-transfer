@@ -20,8 +20,9 @@ Besprich eine größere Änderung vorher in einem Issue. Danach:
 5. Lass die Prüfungen laufen und öffne einen Pull Request:
 
 ```sh
-./gradlew ktlintFormat ktlintCheck lintDebug testDebugUnitTest
+./gradlew ktlintFormat ktlintCheck lintDebug createDebugUnitTestCoverageReport
 scripts/check.sh
+scripts/check.sh coverage
 ```
 
 `scripts/check.sh` braucht [typos](https://github.com/crate-ci/typos) und [lychee](https://lychee.cli.rs). Mit
