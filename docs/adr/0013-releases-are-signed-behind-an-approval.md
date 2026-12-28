@@ -17,8 +17,7 @@ an APK on GitHub, not through Google Play.
   Gradle nor a plugin ever sees the key.
 - `docs/signing-certificate.sha256` names the certificate. An APK signed with another key is not published.
 - The version code is computed from the version: 1.2.3 is 10203. Minor and patch numbers stay below 100.
-- A release is not marked as a pre-release on GitHub, because `releases/latest`, which the app asks, leaves those out. The
-  README and the release notes say that the app is experimental.
+- A release is not marked as a pre-release on GitHub, because `releases/latest`, which the app asks, leaves those out.
 
 ## Consequences
 

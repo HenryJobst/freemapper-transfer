@@ -9,7 +9,7 @@ Hier stehen alle wichtigen Änderungen an freemapper-transfer, die neueste zuers
 
 ## [0.1.0] - 2026-12-28
 
-Die erste Version. Sie ist noch experimentell.
+Die erste Version.
 
 ### Hinzugefügt
 

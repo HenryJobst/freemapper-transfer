@@ -25,7 +25,7 @@ vom Rechner auf das Tablet und schickt die geänderten Dateien zurück. Im Gelä
 
 ## Stand
 
-Die App ist noch experimentell. Die [neueste Version](https://github.com/HenryJobst/freemapper-transfer/releases/latest) läuft ab Android 8; wie du sie
+Die [neueste Version](https://github.com/HenryJobst/freemapper-transfer/releases/latest) läuft ab Android 8; wie du sie
 installierst, steht im [Handbuch](docs/manual/de.md#installieren). Sie kann
 
 - sich per QR-Code oder mit Adresse und sechsstelligem Code mit dem Rechner verbinden;

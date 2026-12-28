@@ -25,7 +25,7 @@ the computer to the tablet and sends the changed files back. In the terrain you 
 
 ## Status
 
-The app is still experimental. The [newest version](https://github.com/HenryJobst/freemapper-transfer/releases/latest) runs on
+The [newest version](https://github.com/HenryJobst/freemapper-transfer/releases/latest) runs on
 Android 8 and newer; the [manual](docs/manual/en.md#installing) says how to install it. It can
 
 - connect to the computer by QR code, or with an address and a six-digit code;
