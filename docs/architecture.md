@@ -1,7 +1,6 @@
 # Architecture of freemapper-transfer
 
-This document follows the [arc42](https://arc42.org) template, version 8. There is no
-release yet. Decisions are in the [ADRs](adr/README.md), terms in the [glossary](glossary.md).
+This document follows the [arc42](https://arc42.org) template, version 8, and describes version 0.1.0. Decisions are in the [ADRs](adr/README.md), terms in the [glossary](glossary.md).
 
 ## 1. Introduction and goals
 
@@ -113,6 +112,11 @@ flowchart TB
     main --> scanner
     main --> address
     main --> model
+    main -->|addresses of the pages| releases
+    model --> address
+    model --> protocol
+    model --> projects
+    model --> granted
     model --> transfer
     model --> releases
     granted -.->|implements| folder
@@ -128,12 +132,13 @@ flowchart TB
 | `TransferModel` | Runs one transfer after the other on a thread of its own and holds what the screen shows, also when the tablet is turned |
 | `ScanActivity` | Camera picture and reading of the code with the library |
 | `ShareAddress` | Reads a scanned link or a typed address and refuses everything outside a local network |
-| `Protocol` | Requests and answers of protocol version 1 |
+| `Protocol` | Requests and answers of protocol version 1; its class `Desktop` speaks to one share |
 | `Projects` | Fetched projects with base and last content sent per file; decides what is unsent ([ADR 0011](adr/0011-what-counts-as-sent.md)) |
 | `Transfer` | The course of a fetch and of a return |
 | `Folder` | The interface through which `Transfer` sees `OOMapper`; tests use one in memory |
 | `GrantedFolder` | `Folder` on the Storage Access Framework |
 | `Releases` | Asks GitHub for the newest release |
+| `TransferException` | One failure with its kind, `Problem`; `MainActivity` turns it into a sentence |
 
 All code is in the module `app`, package `de.freemapper.transfer`.
 
@@ -141,7 +146,7 @@ All code is in the module `app`, package `de.freemapper.transfer`.
 
 ### Connect
 
-`MainActivity` starts the scanner. `ShareAddress.parse` checks the text of the code. It returns host, port and token,
+`freemapper share` shows the QR code on its page in the browser and in the terminal. `MainActivity` starts the scanner. `ShareAddress.parse` checks the text of the code. It returns host, port and token,
 or nothing when the text is not a link of `freemapper share` in a local network. A typed address goes the same way but
 has no token, so the app exchanges the six-digit code for one. Then it asks for the project.
 
@@ -184,9 +189,16 @@ sequenceDiagram
     A->>D: POST return, ZIP with return.json
     D->>P: keep all of it in returns/
     D->>P: apply under the project lock
-    D-->>A: result per file
+    alt applied
+        D-->>A: 200, result per file
+    else a map run holds the project
+        D-->>A: 202, kept; applied later
+    end
     A->>A: remember what was sent and the new bases
 ```
+
+After a 202 the files count as sent. The app does not ask again; at the next return it sees from `GET info` which files the
+desktop has taken over, and makes them the new bases.
 
 A file that also changed on the desktop is not replaced. The desktop stores the version of the tablet beside it, and
 the mapper merges the two in OOM.
@@ -198,10 +210,10 @@ same network, at home or on a hotspot.
 
 | Where | What |
 |---|---|
-| Tablet | The APK. Its own storage holds the list of projects with bases and what was sent. It is left out of Android's backups. |
+| Tablet | The APK. Its own storage holds the list of projects with bases and what was sent, the last address with its token, and the settings. It is left out of Android's backups. |
 | Tablet, shared storage | The project folders in `OOMapper`. They stay when the app is removed. |
 | Desktop | `freemapper share <dir>`, preferred port 8770 or the next free one |
-| GitHub | Source, CI and the signed APK |
+| GitHub | Source, CI, and the signed APK with its SHA-256; [freemapper.de/app](https://freemapper.de/app/) links to it |
 
 CI builds a debug APK and an unsigned release APK on Linux and runs format, lint, unit tests with coverage and the gates of `scripts/check.sh`
 ([ADR 0005](adr/0005-housekeeping-gates.md)). Releases come from a
@@ -263,7 +275,7 @@ The [index of the ADRs](adr/README.md#index) lists them all. Two shape the struc
 |---|---|---|
 | OOM reaches its files in an old way that Android may close | The app could not help any more | None possible here; it depends on OOM |
 | `zxing-android-embedded` had its last release in 2021 | A new Android version may break the scanner | Only one call uses it; typing remains |
-| Google asks developers outside Google Play to register, worldwide planned for 2027 | Installing from GitHub may become harder | The maintainer decides before the first release |
+| Google asks developers outside Google Play to register, worldwide planned for 2027 | Installing from GitHub may become harder | Open; the maintainer decides before the rule applies |
 | Loss of the signing key | No update can be installed over the old app | Two backups kept by the maintainer ([ADR 0013](adr/0013-releases-are-signed-behind-an-approval.md)) |
 | Transfer without encryption | Someone in the same network could read along | Token, and advice in the manual |
 | No foreground service: Android may cut the connection when the app is in the background | A transfer breaks off and has to be started again | The manual says to keep the app open |
