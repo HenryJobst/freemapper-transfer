@@ -201,7 +201,7 @@ same network, at home or on a hotspot.
 | Tablet | The APK. Its own storage holds the list of projects with bases and what was sent. It is left out of Android's backups. |
 | Tablet, shared storage | The project folders in `OOMapper`. They stay when the app is removed. |
 | Desktop | `freemapper share <dir>`, preferred port 8770 or the next free one |
-| GitHub | Source, CI and, after the first release, the signed APK |
+| GitHub | Source, CI and the signed APK |
 
 CI builds a debug APK and an unsigned release APK on Linux and runs format, lint, unit tests with coverage and the gates of `scripts/check.sh`
 ([ADR 0005](adr/0005-housekeeping-gates.md)). Releases come from a

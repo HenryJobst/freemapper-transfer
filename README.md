@@ -3,7 +3,7 @@
 [Website](https://freemapper.de) · [English version](README.en.md) · [Handbuch](docs/manual/de.md) · [Architektur](docs/architecture.md) · [Glossar](docs/glossary.md) · [Änderungen](CHANGELOG.md) · [Mitmachen](CONTRIBUTING.md)
 
 <!-- badges:start -->
-[![Downloads](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/HenryJobst/freemapper-transfer/badges/downloads.json)](https://github.com/HenryJobst/freemapper-transfer/releases) [![Commits](https://img.shields.io/github/commit-activity/t/HenryJobst/freemapper-transfer?label=Commits)](https://github.com/HenryJobst/freemapper-transfer/commits/main) [![CI](https://img.shields.io/github/actions/workflow/status/HenryJobst/freemapper-transfer/ci.yml?branch=main&label=CI)](https://github.com/HenryJobst/freemapper-transfer/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/github/v/release/HenryJobst/freemapper-transfer?label=Version)](https://github.com/HenryJobst/freemapper-transfer/releases/latest) [![Downloads](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/HenryJobst/freemapper-transfer/badges/downloads.json)](https://github.com/HenryJobst/freemapper-transfer/releases) [![Commits](https://img.shields.io/github/commit-activity/t/HenryJobst/freemapper-transfer?label=Commits)](https://github.com/HenryJobst/freemapper-transfer/commits/main) [![CI](https://img.shields.io/github/actions/workflow/status/HenryJobst/freemapper-transfer/ci.yml?branch=main&label=CI)](https://github.com/HenryJobst/freemapper-transfer/actions/workflows/ci.yml)
 
 [![Tests](https://img.shields.io/badge/Tests-30-blue)](docs/tests.json) [![Kotlin LoC](https://img.shields.io/badge/Kotlin_LoC-2k%2B-blue)](app/src) [![Hygiene](https://img.shields.io/badge/Hygiene-11-brightgreen)](scripts/check.sh)
 
@@ -25,14 +25,15 @@ vom Rechner auf das Tablet und schickt die geänderten Dateien zurück. Im Gelä
 
 ## Stand
 
-Eine Veröffentlichung gibt es noch nicht; du kannst die App aber selbst bauen. Sie kann
+Die App ist noch experimentell. Die [neueste Version](https://github.com/HenryJobst/freemapper-transfer/releases/latest) läuft ab Android 8; wie du sie
+installierst, steht im [Handbuch](docs/manual/de.md#installieren). Sie kann
 
 - sich per QR-Code oder mit Adresse und sechsstelligem Code mit dem Rechner verbinden;
 - das Projekt in den Ordner `OOMapper` holen, jedes Mal in einen neuen Unterordner;
 - nur die geänderten und neuen Dateien zurückschicken;
 - ein Projekt vom Tablet löschen, wenn alles davon auf dem Rechner ist.
 
-Am Rechner braucht sie den Befehl `freemapper share`, der mit der nächsten Version von freemapper kommt.
+Am Rechner braucht sie freemapper ab Version 0.40.0 mit dem Befehl `freemapper share`.
 
 Die App zeichnet nicht, führt gleichzeitige Änderungen nicht zusammen und braucht weder Cloud noch Google-Dienste.
 Eine Version für das iPad ist nicht geplant.

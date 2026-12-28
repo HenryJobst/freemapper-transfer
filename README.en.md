@@ -3,7 +3,7 @@
 [Website](https://freemapper.de/en/) · [Deutsche Fassung](README.md) · [Manual](docs/manual/en.md) · [Architecture](docs/architecture.md) · [Glossary](docs/glossary.md) · [Changelog](CHANGELOG.en.md) · [Contributing](CONTRIBUTING.en.md)
 
 <!-- badges:start -->
-[![downloads](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/HenryJobst/freemapper-transfer/badges/downloads.en.json)](https://github.com/HenryJobst/freemapper-transfer/releases) [![Commits](https://img.shields.io/github/commit-activity/t/HenryJobst/freemapper-transfer?label=Commits)](https://github.com/HenryJobst/freemapper-transfer/commits/main) [![CI](https://img.shields.io/github/actions/workflow/status/HenryJobst/freemapper-transfer/ci.yml?branch=main&label=CI)](https://github.com/HenryJobst/freemapper-transfer/actions/workflows/ci.yml)
+[![version](https://img.shields.io/github/v/release/HenryJobst/freemapper-transfer?label=version)](https://github.com/HenryJobst/freemapper-transfer/releases/latest) [![downloads](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/HenryJobst/freemapper-transfer/badges/downloads.en.json)](https://github.com/HenryJobst/freemapper-transfer/releases) [![Commits](https://img.shields.io/github/commit-activity/t/HenryJobst/freemapper-transfer?label=Commits)](https://github.com/HenryJobst/freemapper-transfer/commits/main) [![CI](https://img.shields.io/github/actions/workflow/status/HenryJobst/freemapper-transfer/ci.yml?branch=main&label=CI)](https://github.com/HenryJobst/freemapper-transfer/actions/workflows/ci.yml)
 
 [![Tests](https://img.shields.io/badge/Tests-30-blue)](docs/tests.json) [![Kotlin LoC](https://img.shields.io/badge/Kotlin_LoC-2k%2B-blue)](app/src) [![Hygiene](https://img.shields.io/badge/Hygiene-11-brightgreen)](scripts/check.sh)
 
@@ -25,14 +25,15 @@ the computer to the tablet and sends the changed files back. In the terrain you 
 
 ## Status
 
-There is no release yet, but you can build the app yourself. It can
+The app is still experimental. The [newest version](https://github.com/HenryJobst/freemapper-transfer/releases/latest) runs on
+Android 8 and newer; the [manual](docs/manual/en.md#installing) says how to install it. It can
 
 - connect to the computer by QR code, or with an address and a six-digit code;
 - fetch the project into the folder `OOMapper`, each time into a new subfolder;
 - send back only the changed and new files;
 - delete a project from the tablet once all of it is on the computer.
 
-On the computer it needs the command `freemapper share`, which comes with the next version of freemapper.
+On the computer it needs freemapper 0.40.0 or newer with the command `freemapper share`.
 
 The app does not draw or merge parallel changes, and it needs neither a cloud nor Google services. A version for the
 iPad is not planned.

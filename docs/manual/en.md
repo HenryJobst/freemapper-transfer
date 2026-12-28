@@ -7,9 +7,19 @@ back. You draw in [OpenOrienteering Mapper](https://www.openorienteering.org/app
 
 ## Installing
 
-There is no release yet. The [README](../../README.en.md#building) says how to build the app yourself. It runs on
-Android 8 and newer. You also need Mapper on the tablet, and on the computer a freemapper with the command
-`freemapper share`.
+The app runs on Android 8 and newer. It is not on Google Play; you get it as a file from GitHub:
+
+1. On the tablet, open [freemapper.de/en/app](https://freemapper.de/en/app/) and download the file
+   `freemapper-transfer-….apk` of the newest version.
+2. Tap the finished download. The first time, Android asks whether your browser may install apps. Allow it; you can take
+   this back in the settings afterwards.
+3. Tap "Install". If Google Play Protect warns about an unknown app, "More details" leads to installing it anyway.
+
+Install a new version the same way over the old one; your projects stay. If you built the app yourself before, remove it
+first. The maps in `OOMapper` stay, but the app no longer knows them, so send your changes back before that.
+
+You also need Mapper on the tablet, and on the computer [freemapper](https://github.com/HenryJobst/freemapper/releases/latest)
+0.40.0 or newer.
 
 ## Choosing the folder
 

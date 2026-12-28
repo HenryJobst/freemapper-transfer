@@ -8,9 +8,21 @@ Folgenden kurz Mapper.
 
 ## Installieren
 
-Eine Veröffentlichung gibt es noch nicht. Wie du die App selbst baust, steht in der [README](../../README.md#bauen).
-Sie läuft ab Android 8. Auf dem Tablet brauchst du außerdem Mapper, auf dem Rechner ein freemapper mit dem Befehl
-`freemapper share`.
+Die App läuft ab Android 8. Es gibt sie nicht bei Google Play, sondern als Datei bei GitHub:
+
+1. Öffne auf dem Tablet die Seite [freemapper.de/app](https://freemapper.de/app/) und lade die
+   Datei `freemapper-transfer-….apk` der neuesten Version herunter.
+2. Tippe auf die fertige Datei. Android fragt beim ersten Mal, ob dein Browser Apps installieren darf. Erlaube es; danach
+   kannst du die Erlaubnis in den Einstellungen wieder abschalten.
+3. Tippe auf „Installieren“. Warnt Google Play Protect vor einer unbekannten App, zeigt „Weitere Details“ den Weg, sie
+   trotzdem zu installieren.
+
+Eine neue Version installierst du genauso über die alte; deine Projekte bleiben. Hast du die App vorher selbst gebaut, musst
+du sie erst entfernen. Die Karten in `OOMapper` bleiben dabei liegen, aber die App kennt sie danach nicht mehr. Schicke
+Änderungen also vorher zurück.
+
+Auf dem Tablet brauchst du außerdem Mapper, auf dem Rechner [freemapper](https://github.com/HenryJobst/freemapper/releases/latest)
+ab Version 0.40.0.
 
 ## Den Ordner wählen
 
