@@ -17,7 +17,7 @@
 
 [![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/HenryJobst)
 
-<p align="center"><a href="docs/manual/de.md"><img src="docs/manual/images/connect-de.webp" alt="Startseite der App auf einem Tablet: Knopf zum Scannen des Codes, darunter ein Feld für die Adresse des Rechners" width="760"></a><br><sub>Die Startseite auf einem Tablet. Ein Klick öffnet das <a href="docs/manual/de.md">Handbuch</a>.</sub></p>
+<p align="center"><a href="docs/manual/de.md"><img src="docs/manual/images/overview-de.webp" alt="Drei Tablets: Die App liest den QR-Code am Rechner, OpenOrienteering Mapper zeigt die Karte des Parks Sanssouci zum Zeichnen, die App bietet an, die geänderte Karte zurückzuschicken" width="860"></a><br><sub>Vom Rechner aufs Tablet und zurück. Ein Klick öffnet das <a href="docs/manual/de.md">Handbuch</a>. Karte: © OpenStreetMap-Mitwirkende (ODbL), © GeoBasis-DE/LGB 2025, dl-de/by-2-0, Daten geändert.</sub></p>
 
 freemapper-transfer ist eine Android-App. Sie holt ein Projekt von [freemapper](https://github.com/HenryJobst/freemapper)
 vom Rechner auf das Tablet und schickt die geänderten Dateien zurück. Im Gelände zeichnest du mit

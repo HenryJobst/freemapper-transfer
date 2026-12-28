@@ -125,7 +125,7 @@ Die App zeigt den Namen des Projekts und seine Größe. Tippe auf „Projekt hol
 ![Verbunden: Name und Größe des Projekts, darunter der Knopf „Projekt holen“](images/shared-de.webp)
 
 Danach liegt das Projekt mit Karte, Vorlagen und Kandidaten in einem eigenen Ordner in `OOMapper`. Öffne in Mapper diesen
-Ordner und darin die Karte.
+Ordner und darin die Karte. Beim ersten Mal fragt Android, ob Mapper auf Dateien zugreifen darf; tippe auf „Zulassen“.
 
 ![Das Projekt ist auf dem Tablet, darunter der Knopf „Mapper öffnen“](images/fetched-de.webp)
 

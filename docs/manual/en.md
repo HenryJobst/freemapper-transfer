@@ -122,7 +122,7 @@ The app shows the name of the project and its size. Tap "Fetch project".
 ![Connected: name and size of the project, below them the button "Fetch project"](images/shared-en.webp)
 
 The project with its map, templates and candidates is then in a folder of its own in `OOMapper`. In Mapper, open this folder and
-the map in it.
+the map in it. The first time, Android asks whether Mapper may access files; tap "Allow".
 
 ![The project is on the tablet, below it the button "Open Mapper"](images/fetched-en.webp)
 
