@@ -9,7 +9,7 @@ Hier stehen alle wichtigen Änderungen an freemapper-transfer, die neueste zuers
 
 ### Dokumentation
 
-- README und Handbuch nennen die OCAD App als Weg für alle, die in OCAD kartieren.
+- README und Handbuch sagen jetzt, dass die App nur für die Weiterbearbeitung mit OpenOrienteering Mapper gedacht ist.
 
 ## [0.1.0] - 2026-12-28
 

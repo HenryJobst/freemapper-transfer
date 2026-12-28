@@ -9,7 +9,7 @@ All notable changes to freemapper-transfer, newest first. The format follows
 
 ### Documentation
 
-- The README and the manual name the OCAD App as the way for everyone who maps in OCAD.
+- The README and the manual now say that the app is only for going on in OpenOrienteering Mapper.
 
 ## [0.1.0] - 2026-12-28
 
