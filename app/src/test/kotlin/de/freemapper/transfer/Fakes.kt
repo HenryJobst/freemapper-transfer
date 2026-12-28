@@ -111,7 +111,7 @@ class FakeShare : AutoCloseable {
     private val socket = ServerSocket(0, 50, InetAddress.getByName("127.0.0.1"))
     val desktop = Desktop(ShareAddress("127.0.0.1", socket.localPort, TOKEN))
 
-    init {
+    private val server =
         thread(isDaemon = true) {
             while (!socket.isClosed) {
                 try {
@@ -121,7 +121,6 @@ class FakeShare : AutoCloseable {
                 }
             }
         }
-    }
 
     private fun answer(client: Socket) {
         val input = DataInputStream(client.getInputStream().buffered())
@@ -191,5 +190,9 @@ class FakeShare : AutoCloseable {
             .toByteArray()
     }
 
-    override fun close() = socket.close()
+    /** Waits for the thread: until it is gone it can still take a connection and answer it. */
+    override fun close() {
+        socket.close()
+        server.join()
+    }
 }
