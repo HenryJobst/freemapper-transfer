@@ -7,6 +7,10 @@ Hier stehen alle wichtigen Änderungen an freemapper-transfer, die neueste zuers
 
 ## [Unveröffentlicht]
 
+## [0.1.0] - 2026-12-28
+
+Die erste Version.
+
 ### Hinzugefügt
 
 - Die App holt ein Projekt vom Rechner in den Ordner `OOMapper`, jedes Mal in einen neuen Unterordner, und prüft jede Datei.

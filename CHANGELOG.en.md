@@ -7,6 +7,10 @@ All notable changes to freemapper-transfer, newest first. The format follows
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-28
+
+The first version.
+
 ### Added
 
 - The app fetches a project from the computer into the folder `OOMapper`, each time into a new subfolder, and checks every file.

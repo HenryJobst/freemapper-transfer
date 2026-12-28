@@ -8,15 +8,90 @@ Folgenden kurz Mapper.
 
 ## Installieren
 
-Eine Veröffentlichung gibt es noch nicht. Wie du die App selbst baust, steht in der [README](../../README.md#bauen).
-Sie läuft ab Android 8. Auf dem Tablet brauchst du außerdem Mapper, auf dem Rechner ein freemapper mit dem Befehl
-`freemapper share`.
+Du brauchst drei Programme:
+
+| Gerät | Programm | Woher |
+|---|---|---|
+| Tablet mit Android 8 oder neuer | OpenOrienteering Mapper | [Downloads von Mapper](https://github.com/OpenOrienteering/mapper/releases/latest) |
+| dasselbe Tablet | freemapper-transfer | [freemapper.de/app](https://freemapper.de/app/) |
+| Rechner mit Windows, macOS oder Linux | freemapper ab Version 0.40.0 | [Downloads von freemapper](https://github.com/HenryJobst/freemapper/releases/latest) |
+
+Auf dem Rechner zeigt `freemapper --version`, welche Version du hast. `freemapper update` holt die neueste.
+
+### Mapper auf dem Tablet
+
+Ist Mapper schon auf dem Tablet, überspringe diesen Schritt. Sonst öffne die [Downloads von Mapper](https://github.com/OpenOrienteering/mapper/releases/latest) auf
+dem Tablet und lade unter „Assets“ die Datei, deren Name auf `Android-arm64-v8a.apk` endet. Sie passt auf fast alle heutigen
+Tablets. Meldet Android, dass die App nicht passt, nimm die Datei mit `armeabi-v7a`. Installiert wird Mapper genauso wie
+die App im nächsten Abschnitt.
+
+### Die App auf dem Tablet
+
+Die App gibt es nicht bei Google Play, sondern als Datei bei GitHub. Je nach Hersteller sehen die Fenster etwas anders aus
+als hier.
+
+1. Öffne auf dem Tablet [freemapper.de/app](https://freemapper.de/app/) und lade die Datei `freemapper-transfer-….apk` der
+   neuesten Version herunter.
+2. Tippe auf die fertige Datei, in der Meldung des Browsers oder in der Datei-App unter „Downloads“.
+3. Beim ersten Mal lässt Android das noch nicht zu. Tippe auf „Einstellungen“.
+
+   ![Hinweis von Android: Aus dieser Quelle dürfen keine unbekannten Apps installiert werden, mit dem Knopf „Einstellungen“](images/install-blocked-de.webp)
+
+4. Schalte „Dieser Quelle vertrauen“ ein. Kommt die Frage aus Schritt 5 nicht von selbst, gehe einmal zurück.
+
+   ![Einstellung „Installieren unbekannter Apps“ mit dem Schalter für diese Quelle](images/install-allow-de.webp)
+
+5. Tippe auf „Installieren“ und danach auf „Öffnen“.
+
+   ![Frage von Android, ob die App freemapper transfer installiert werden soll](images/install-ask-de.webp)
+
+Warnt Google Play Protect vor einer unbekannten App, zeigt „Weitere Details“ den Weg, sie trotzdem zu installieren. Die
+Erlaubnis aus Schritt 4 kannst du danach wieder abschalten.
+
+### Ohne Internet auf dem Tablet
+
+Lade die Datei am Rechner herunter und verbinde das Tablet per USB-Kabel. Wähle auf dem Tablet in der Meldung zur
+USB-Verbindung „Dateiübertragung“, kopiere die Datei in den Ordner `Download` und mache dort bei Schritt 2 weiter. Unter macOS braucht
+es dafür ein Zusatzprogramm.
+
+### Die Datei prüfen
+
+Wer sichergehen will, dass die Datei unverändert ist, vergleicht am Rechner ihre Prüfsumme mit der Datei `.apk.sha256`, die
+auf der [Seite der Version](https://github.com/HenryJobst/freemapper-transfer/releases/latest) daneben liegt:
+
+```sh
+shasum -a 256 freemapper-transfer-v0.1.0.apk
+```
+
+Unter Linux heißt der Befehl `sha256sum`, in der PowerShell `Get-FileHash freemapper-transfer-v0.1.0.apk`.
+
+### Aktualisieren und entfernen
+
+Gibt es eine neue Version, sagt die App es beim Start. Installiere sie genauso über die alte; deine Projekte bleiben.
+
+Schicke alle Änderungen zurück, bevor du die App entfernst. Die Karten in `OOMapper` bleiben zwar liegen, aber eine neu
+installierte App kennt sie nicht mehr.
+
+### Wenn die Installation nicht klappt
+
+| Was geschieht | Was du tun kannst |
+|---|---|
+| Android nennt die App nicht installiert oder spricht von einem Konflikt mit einem Paket. | Auf dem Tablet ist eine selbst gebaute Fassung mit einer anderen Signatur. Schicke die Änderungen zurück, entferne sie und installiere neu. |
+| Android kann das Paket nicht lesen. | Der Download ist unvollständig, dann lade die Datei noch einmal. Oder das Tablet hat ein Android vor Version 8. |
+| Der Knopf „Installieren“ fehlt oder tut nichts. | Schließe Apps, die sich über andere legen, zum Beispiel einen Blaulichtfilter. |
+| Auf einem Firmen- oder Schulgerät ist der Schalter gesperrt. | Das hat die Verwaltung des Geräts festgelegt. Nimm den Weg über den Browser, den das [Handbuch von freemapper](https://github.com/HenryJobst/freemapper/blob/main/docs/manual/de.md#auf-dem-android-tablet-weiterzeichnen) beschreibt. |
 
 ## Den Ordner wählen
 
 Mapper sucht Karten im Ordner `OOMapper` des Tablets. Beim ersten Start bittet die App um Zugriff auf diesen Ordner. Tippe auf
-„Ordner wählen“, öffne `OOMapper` und bestätige. Gibt es den Ordner noch nicht, lege ihn in diesem Fenster an. Andere
-Ordner sieht die App nicht.
+„Ordner wählen“.
+
+![Erster Start der App mit dem Knopf „Ordner wählen“](images/folder-de.webp)
+
+Öffne `OOMapper`. Gibt es den Ordner noch nicht, lege ihn mit dem Ordnersymbol oben rechts an. Tippe unten auf „Diesen Ordner
+verwenden“ und dann auf „Zulassen“. Andere Ordner sieht die App nicht.
+
+![Ordnerauswahl von Android im Ordner OOMapper, unten der Knopf zum Bestätigen](images/folder-pick-de.webp)
 
 ## Mit dem Rechner verbinden
 
@@ -25,6 +100,9 @@ Starte am Rechner die Freigabe des Projekts und lass sie laufen, bis alles über
 ```sh
 freemapper share mein-schulhof
 ```
+
+Der Rechner zeigt einen QR-Code, eine Adresse und sechs Ziffern, im Browser und im Terminal. Mit `--no-browser` öffnet sich
+kein Browser.
 
 Rechner und Tablet müssen im selben Netz sein. Tippe in der App auf „Code scannen“ und richte die Kamera auf den Code am
 Rechner. Beim ersten Mal fragt Android, ob die App die Kamera benutzen darf.
@@ -47,7 +125,7 @@ Die App zeigt den Namen des Projekts und seine Größe. Tippe auf „Projekt hol
 ![Verbunden: Name und Größe des Projekts, darunter der Knopf „Projekt holen“](images/shared-de.webp)
 
 Danach liegt das Projekt mit Karte, Vorlagen und Kandidaten in einem eigenen Ordner in `OOMapper`. Öffne in Mapper diesen
-Ordner und darin die Karte.
+Ordner und darin die Karte. Beim ersten Mal fragt Android, ob Mapper auf Dateien zugreifen darf; tippe auf „Zulassen“.
 
 ![Das Projekt ist auf dem Tablet, darunter der Knopf „Mapper öffnen“](images/fetched-de.webp)
 
