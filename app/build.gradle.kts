@@ -15,6 +15,7 @@ android {
         versionCode = 1
         versionName = "0.1.0"
     }
+    buildFeatures { viewBinding = true }
     lint {
         warningsAsErrors = true
         checkDependencies = true
@@ -31,5 +32,7 @@ dependencies {
     implementation(libs.activity)
     implementation(libs.material)
     implementation(libs.zxing.embedded)
+    // Android has these classes; the unit tests on the desktop do not.
+    testImplementation(libs.json)
     testImplementation(libs.junit)
 }

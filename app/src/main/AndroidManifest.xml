@@ -1,18 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <queries>
+        <package android:name="org.openorienteering.mapper" />
+    </queries>
+    <!-- freemapper share speaks HTTP; ShareAddress lets only addresses of a local network pass. -->
     <application android:label="@string/app_name" android:allowBackup="false" android:fullBackupContent="@xml/backup_rules"
         android:dataExtractionRules="@xml/data_extraction_rules" android:icon="@mipmap/ic_launcher"
-        android:theme="@style/Theme.Transfer">
+        android:theme="@style/Theme.Transfer" android:usesCleartextTraffic="true">
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <!-- The library turns its scanner to landscape; here it follows the tablet. -->
-        <activity android:name="com.journeyapps.barcodescanner.CaptureActivity"
-            tools:remove="android:screenOrientation" />
+        <activity android:name=".ScanActivity" android:exported="false" android:stateNotNeeded="true"
+            android:theme="@style/zxing_CaptureTheme" />
+        <!-- ScanActivity takes its place. -->
+        <activity android:name="com.journeyapps.barcodescanner.CaptureActivity" tools:node="remove" />
     </application>
 </manifest>

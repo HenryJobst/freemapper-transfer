@@ -34,4 +34,10 @@
         <item name="strokeColor">?colorOnSurface</item>
         <item name="shapeAppearance">@style/Shape.Transfer</item>
     </style>
+    <style name="Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textAppearance">?textAppearanceTitleMedium</item>
+        <item name="android:textColor">?colorOnSurface</item>
+        <item name="shapeAppearance">@style/Shape.Transfer</item>
+    </style>
 </resources>
