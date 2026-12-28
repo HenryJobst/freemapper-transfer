@@ -12,8 +12,9 @@ android {
         applicationId = "de.freemapper.transfer"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
         versionName = "0.1.0"
+        // 1.2.3 becomes 10203: Android installs an update only if this number is not lower (ADR 0013).
+        versionCode = versionName!!.split(".").fold(0) { code, part -> code * 100 + part.toInt() }
     }
     // Coverage of the unit tests; scripts/check.sh coverage reads the report.
     buildTypes { debug { enableUnitTestCoverage = true } }

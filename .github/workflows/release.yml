@@ -1,0 +1,101 @@
+name: Release
+
+# A tag v<version> builds the APK, signs it after the maintainer's approval and publishes it with its SHA-256
+# (ADR 0013, docs/releasing.md). A dispatch is a dry run: it signs the branch, keeps the APK as a workflow artifact
+# for 3 days and publishes nothing.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DRY_RUN: ${{ github.event_name == 'workflow_dispatch' }}
+
+jobs:
+  # Gradle and its plugins run here, without the signing key.
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # Actions pinned to commits; the comment names the release.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: scripts/release-tag.sh
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          # Nothing from the cache of another run gets into a release.
+          cache-disabled: true
+      - run: ./gradlew testDebugUnitTest assembleRelease
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: unsigned
+          path: app/build/outputs/apk/release/app-release-unsigned.apk
+          if-no-files-found: error
+          retention-days: 3
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    # Holds the signing key and waits for the maintainer's approval.
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: scripts/release-tag.sh
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: unsigned
+          path: unsigned
+      - name: Sign
+        # The key file lives only in this step.
+        env:
+          RELEASE_KEYSTORE: ${{ secrets.RELEASE_KEYSTORE }}
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          [ -n "$RELEASE_KEYSTORE" ] || { echo "The secret RELEASE_KEYSTORE is not set; see docs/releasing.md" >&2; exit 1; }
+          key="$RUNNER_TEMP/release.p12"
+          trap 'rm -f "$key"' EXIT
+          (umask 077 && printf '%s' "$RELEASE_KEYSTORE" | openssl base64 -d -A >"$key")
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
+          export APKSIGNER
+          mkdir dist
+          scripts/sign-apk.sh "$key" unsigned/app-release-unsigned.apk "dist/freemapper-transfer-$TAG.apk"
+          cd dist
+          sha256sum "freemapper-transfer-$TAG.apk" | tee "freemapper-transfer-$TAG.apk.sha256"
+      - name: Keep the dry run as a workflow artifact
+        if: ${{ env.DRY_RUN == 'true' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dry-run
+          path: dist/
+          if-no-files-found: error
+          retention-days: 3
+      - name: Publish
+        if: ${{ env.DRY_RUN != 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          {
+            # This version's section of the changelog.
+            awk -v head="## [${TAG#v}]" 'index($0, head) == 1 { found = 1; next } found && /^## \[/ { exit } found' CHANGELOG.en.md
+            echo
+            echo "Download \`freemapper-transfer-$TAG.apk\` on the tablet and open it; Android 8 or newer. The"
+            echo "[manual](https://github.com/$GITHUB_REPOSITORY/blob/$TAG/docs/manual/en.md) ([Deutsch](https://github.com/$GITHUB_REPOSITORY/blob/$TAG/docs/manual/de.md)) describes the steps."
+            echo
+            echo "SHA-256 of the signing certificate: \`$(cat docs/signing-certificate.sha256)\`"
+          } >release-notes.md
+          # Not a pre-release: the app and the website ask for the latest release, and GitHub leaves those out.
+          gh release create "$TAG" dist/* -R "$GITHUB_REPOSITORY" --verify-tag \
+            --title "freemapper-transfer $TAG" --notes-file release-notes.md

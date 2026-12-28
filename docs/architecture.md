@@ -204,8 +204,9 @@ same network, at home or on a hotspot.
 | GitHub | Source, CI and, after the first release, the signed APK |
 
 CI builds a debug APK and an unsigned release APK on Linux and runs format, lint, unit tests with coverage and the gates of `scripts/check.sh`
-([ADR 0005](adr/0005-housekeeping-gates.md)). The first release will come from a workflow that waits for the
-maintainer's approval.
+([ADR 0005](adr/0005-housekeeping-gates.md)). Releases come from a
+workflow that signs after the maintainer's approval ([ADR 0013](adr/0013-releases-are-signed-behind-an-approval.md),
+[releasing.md](releasing.md)).
 
 ## 8. Crosscutting concepts
 
@@ -263,7 +264,7 @@ The [index of the ADRs](adr/README.md#index) lists them all. Two shape the struc
 | OOM reaches its files in an old way that Android may close | The app could not help any more | None possible here; it depends on OOM |
 | `zxing-android-embedded` had its last release in 2021 | A new Android version may break the scanner | Only one call uses it; typing remains |
 | Google asks developers outside Google Play to register, worldwide planned for 2027 | Installing from GitHub may become harder | The maintainer decides before the first release |
-| Loss of the signing key | No update can be installed over the old app | Backup kept by the maintainer (planned) |
+| Loss of the signing key | No update can be installed over the old app | Two backups kept by the maintainer ([ADR 0013](adr/0013-releases-are-signed-behind-an-approval.md)) |
 | Transfer without encryption | Someone in the same network could read along | Token, and advice in the manual |
 | No foreground service: Android may cut the connection when the app is in the background | A transfer breaks off and has to be started again | The manual says to keep the app open |
 | The desktop's server has no limit on open connections | A device in the same network can keep the share from answering; no work is lost | [freemapper-core#39](https://github.com/HenryJobst/freemapper-core/issues/39) |
