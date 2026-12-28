@@ -5,6 +5,7 @@ import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
 import java.io.File
+import java.io.IOException
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
 
@@ -41,23 +42,35 @@ class Projects(
     var unfinished: String? = null
         private set
 
+    /** The list could not be read, so the app no longer knows the folders fetched before. */
+    var lost = false
+        private set
+
     init {
         if (file.exists()) {
             try {
                 read(JSONObject(file.readText()))
             } catch (_: JSONException) {
-                // The maps lie in OOMapper and are not touched. Only the way back needs the browser then.
-                file.renameTo(File(file.path + ".unreadable"))
+                putAside()
+            } catch (_: IOException) {
+                putAside()
             }
         }
     }
 
+    /** The maps lie in OOMapper and are not touched. Only the way back needs the browser then. */
+    private fun putAside() {
+        lost = true
+        file.renameTo(File(file.path + ".unreadable"))
+    }
+
     fun begin(folder: String) = store(all, folder)
 
-    /** Forgets the unfinished folder after it was removed. */
-    fun abandon() = store(all, null)
+    /** The unfinished folder is complete or gone. */
+    fun end() = store(all, null)
 
-    fun finish(project: Project) = store(listOf(project) + all, null)
+    /** Lists [project], whose folder is still the unfinished one. */
+    fun add(project: Project) = store(listOf(project) + all, unfinished)
 
     fun update(project: Project) = store(all.map { if (it.folder == project.folder) project else it }, unfinished)
 

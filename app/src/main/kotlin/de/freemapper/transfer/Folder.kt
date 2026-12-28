@@ -25,6 +25,13 @@ interface Folder {
         path: String,
     ): OutputStream
 
+    /** Gives the file [path] the name [name] in the same place. */
+    fun rename(
+        project: String,
+        path: String,
+        name: String,
+    )
+
     fun delete(project: String)
 }
 

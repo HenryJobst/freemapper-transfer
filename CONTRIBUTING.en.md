@@ -20,8 +20,9 @@ Discuss a larger change in an issue first. Then:
 5. Run the checks and open a pull request:
 
 ```sh
-./gradlew ktlintFormat ktlintCheck lintDebug testDebugUnitTest
+./gradlew ktlintFormat ktlintCheck lintDebug createDebugUnitTestCoverageReport
 scripts/check.sh
+scripts/check.sh coverage
 ```
 
 `scripts/check.sh` needs [typos](https://github.com/crate-ci/typos) and [lychee](https://lychee.cli.rs). After

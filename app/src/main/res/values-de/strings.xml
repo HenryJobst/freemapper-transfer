@@ -43,6 +43,8 @@
     <string name="status_safe">Alles ist auf dem Rechner.</string>
     <string name="status_unsent">Nur auf diesem Tablet: %s</string>
     <string name="status_others">Der Rechner nimmt nicht an: %s</string>
+    <string name="status_unreadable">Nicht lesbar: %s</string>
+    <string name="status_absent">Fehlt im Ordner: %s</string>
     <string name="status_missing">Der Ordner ist nicht mehr in OOMapper.</string>
     <string name="send">Zurückschicken</string>
     <string name="send_question_title">Ist die Karte in Mapper geschlossen?</string>
@@ -50,7 +52,7 @@
     <string name="send_now">Gespeichert und geschlossen</string>
     <string name="delete">Löschen…</string>
     <string name="delete_question_title">„%s“ vom Tablet löschen?</string>
-    <string name="delete_question">Alle Dateien darin sind auf dem Rechner. Der Ordner wird aus OOMapper gelöscht und lässt sich nicht zurückholen.</string>
+    <string name="delete_question">Schließe die Karte zuerst in Mapper, wenn sie dort offen ist. Alle gespeicherten Dateien darin sind auf dem Rechner. Der Ordner wird aus OOMapper gelöscht und lässt sich nicht zurückholen.</string>
     <string name="delete_now">Löschen</string>
     <string name="forget">Aus der Liste nehmen</string>
     <string name="wrong_folder">Das ist nicht der Ordner OOMapper. Wähle den Ordner mit genau diesem Namen.</string>
@@ -66,6 +68,7 @@
     <string name="problem_refused">Der Rechner lehnt ab: %s</string>
     <string name="problem_not_granted">Die App erreicht den Ordner OOMapper nicht. Wähle ihn noch einmal aus.</string>
     <string name="problem_not_read">„%s“ lässt sich auf dem Tablet nicht lesen. Ist die Datei noch in Mapper offen?</string>
+    <string name="problem_list_lost">Die Liste der geholten Projekte war beschädigt. Die Karten liegen weiter in OOMapper. Schicke Änderungen daraus über den Browser zurück.</string>
     <string name="problem_not_written">Das Tablet konnte „%s“ nicht schreiben oder löschen. Ist genug Speicher frei?</string>
     <string name="problem_cancelled">Abgebrochen. Es wurde nichts geändert.</string>
     <string name="newer_release">Version %s dieser App ist erschienen.</string>

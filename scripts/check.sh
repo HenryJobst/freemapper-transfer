@@ -2,7 +2,7 @@
 # The gates that CI and a commit run over this repository (ADR 0005). They need no build; format, lint and tests are
 # Gradle tasks (`./gradlew ktlintCheck lintDebug testDebugUnitTest`).
 #
-#   scripts/check.sh                 # all but `secrets`
+#   scripts/check.sh                 # all but `coverage` and `secrets`
 #   scripts/check.sh typos links     # only these
 #   scripts/check.sh tests --fix     # rewrite the test count in docs/tests.json
 #
@@ -16,6 +16,7 @@
 #   languages  every bilingual document has its other half, and the app has the same texts in both languages
 #   tests      `docs/tests.json` names the number of tests the sources declare
 #   badges     the README badges match the repository's data
+#   coverage   the unit tests reach the lines of the transfer logic; needs the report of Gradle (ADR 0012)
 #   secrets    no secret in the history (gitleaks, `.gitleaks.toml`)
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -102,6 +103,37 @@ gate_tests() {
 
 gate_badges() {
   bash scripts/badges.sh --check || report "the README badges are out of date; run scripts/badges.sh"
+}
+
+# Lines of the logic without Android classes that the unit tests reach, from the report of
+# ./gradlew createDebugUnitTestCoverageReport (ADR 0012).
+gate_coverage() {
+  local report_xml=app/build/reports/coverage/test/debug/report.xml result
+  [ -f "$report_xml" ] || {
+    report "$report_xml is missing; run ./gradlew createDebugUnitTestCoverageReport"
+    return
+  }
+  result=$(python3 - "$report_xml" <<'PYTHON'
+import sys
+import xml.etree.ElementTree as tree
+
+LEAST = {"Folder.kt": 90, "Projects.kt": 90, "Protocol.kt": 90, "ShareAddress.kt": 90, "Transfer.kt": 90}
+seen = set()
+for source in tree.parse(sys.argv[1]).getroot().iter("sourcefile"):
+    name = source.get("name")
+    if name not in LEAST:
+        continue
+    seen.add(name)
+    lines = next(c for c in source.findall("counter") if c.get("type") == "LINE")
+    covered, missed = int(lines.get("covered")), int(lines.get("missed"))
+    percent = 100 * covered / (covered + missed)
+    if percent < LEAST[name]:
+        print(f"{name}: tests reach {percent:.0f} % of the lines, {LEAST[name]} % are needed")
+for name in sorted(LEAST.keys() - seen):
+    print(f"{name} is not in the report")
+PYTHON
+  ) || report "the coverage report cannot be read"
+  [ -z "$result" ] || report "$result"
 }
 
 gate_secrets() {

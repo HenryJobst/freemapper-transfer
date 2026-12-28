@@ -27,6 +27,13 @@ class MemoryFolder : Folder {
     /** Bytes that still fit. */
     var space = Int.MAX_VALUE
     var granted = true
+    var renames = true
+
+    /** A file that cannot be read. */
+    var locked: String? = null
+
+    /** Runs when a file was read, as if OOM saved at that moment. */
+    var onRead: (String) -> Unit = {}
 
     operator fun get(path: String) = content[path]?.decodeToString()
 
@@ -50,7 +57,10 @@ class MemoryFolder : Folder {
     override fun read(
         project: String,
         path: String,
-    ): InputStream = ByteArrayInputStream(content.getValue("$project/$path"))
+    ): InputStream {
+        if (path == locked) throw TransferException(Problem.NOT_READ, path)
+        return ByteArrayInputStream(content.getValue("$project/$path")).also { onRead(path) }
+    }
 
     override fun write(
         project: String,
@@ -70,6 +80,15 @@ class MemoryFolder : Folder {
         override fun close() {
             content["$project/$path"] = toByteArray()
         }
+    }
+
+    override fun rename(
+        project: String,
+        path: String,
+        name: String,
+    ) {
+        if (!renames) throw TransferException(Problem.NOT_WRITTEN, name)
+        content["$project/$name"] = content.remove("$project/$path")!!
     }
 
     override fun delete(project: String) {

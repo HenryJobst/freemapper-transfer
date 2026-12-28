@@ -33,6 +33,9 @@ enum class Problem {
     NOT_GRANTED,
     NOT_READ,
 
+    /** The app's own list of projects was damaged. */
+    LIST_LOST,
+
     /** The tablet could not write, most often because it is full. */
     NOT_WRITTEN,
     CANCELLED,

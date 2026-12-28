@@ -49,9 +49,17 @@ class TransferTest {
         assertTrue(transfer.status(project).deletable)
     }
 
-    @Test fun mapsComeLast() {
-        fetch()
-        assertTrue(share.asked.last().endsWith(".omap"))
+    @Test fun aMapHasItsNameOnlyWhenTheProjectIsListed() {
+        folder.renames = false
+        assertEquals(Problem.NOT_WRITTEN, problem { fetch() })
+        assertEquals("map 1", folder["Schule Süd/Schule Süd.omap.part"])
+        assertEquals("Schule Süd", projects.all.single().folder)
+        folder.renames = true
+        restart()
+        transfer.clean()
+        assertEquals("map 1", folder["Schule Süd/Schule Süd.omap"])
+        assertTrue(transfer.status(projects.all.single()).deletable)
+        assertNull(projects.unfinished)
     }
 
     @Test fun aSecondFetchGetsAFolderOfItsOwnAndLoadsOnlyWhatChanged() {
@@ -81,6 +89,8 @@ class TransferTest {
     @Test fun whatFailsLeavesNoFolder() {
         val map = "/file/Schule Süd.omap"
         share.instead = mapOf(map to (200 to "map X".toByteArray()))
+        assertEquals(Problem.CHECKSUM, problem { fetch() })
+        share.instead = mapOf(map to (200 to ByteArray(1_000_000)))
         assertEquals(Problem.CHECKSUM, problem { fetch() })
         share.instead = mapOf(map to null)
         assertEquals(Problem.BROKEN, problem { fetch() })
@@ -203,6 +213,36 @@ class TransferTest {
         assertTrue(projects.all.isEmpty())
     }
 
+    @Test fun aMapSavedDuringTheLastLookIsNotDeleted() {
+        val project = fetch()
+        folder.onRead = { if (it.startsWith("templates/")) folder["Schule Süd/Schule Süd.omap"] = "drawn" }
+        assertFalse(transfer.delete(project))
+        folder["Schule Süd/Schule Süd.omap"] = "map 1"
+        folder.onRead = { if (it.startsWith("templates/")) folder["Schule Süd/new.gpx"] = "track" }
+        assertFalse(transfer.delete(project))
+        assertEquals("track", folder["Schule Süd/new.gpx"])
+    }
+
+    @Test fun whatIsNotThereOrNotReadableIsNotSafe() {
+        val project = fetch()
+        folder.locked = "Schule Süd.omap"
+        assertEquals(Status(unreadable = listOf("Schule Süd.omap")), transfer.status(project))
+        assertEquals(Problem.NOT_READ, problem { transfer.send(share.desktop, project) })
+        assertFalse(transfer.delete(project))
+        folder.locked = null
+        folder.content.remove("Schule Süd/Schule Süd.omap")
+        assertEquals(Status(absent = listOf("Schule Süd.omap")), transfer.status(project))
+        assertFalse(transfer.delete(project))
+    }
+
+    @Test fun whatTheDesktopWouldRefuseIsNotSent() {
+        share.files["templates/scan.tif"] = "scan".toByteArray()
+        val project = fetch()
+        assertTrue("fetched and unchanged", transfer.status(project).deletable)
+        for (name in listOf("track..gpx", "a:b.png", "deep/x.png")) folder["Schule Süd/$name"] = "x"
+        assertEquals(Status(others = listOf("a:b.png", "deep/x.png", "track..gpx")), transfer.status(project))
+    }
+
     @Test fun aFolderThatIsGoneIsForgotten() {
         val project = fetch()
         folder.content.clear()
@@ -214,12 +254,14 @@ class TransferTest {
     @Test fun aWithdrawnFolderSaysSo() {
         folder.granted = false
         assertEquals(Problem.NOT_GRANTED, problem { fetch() })
+        assertEquals(Problem.NOT_GRANTED, problem { transfer.reach() })
     }
 
     @Test fun anUnreadableStateIsKeptAside() {
         temporary.root.resolve("projects.json").writeText("{")
         restart()
         assertTrue(projects.all.isEmpty())
+        assertTrue(projects.lost)
         assertEquals("{", temporary.root.resolve("projects.json.unreadable").readText())
     }
 }

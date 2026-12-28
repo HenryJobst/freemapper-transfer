@@ -17,6 +17,12 @@ class ScanActivity : CaptureActivity() {
             view.statusView.updateLayoutParams<MarginLayoutParams> { setMargins(bars.left, 0, bars.right, bars.bottom) }
             insets
         }
+        // On a bar: white letters alone vanish on a bright picture.
+        view.statusView.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_TitleMedium)
+        view.statusView.setTextColor(getColor(android.R.color.white))
+        view.statusView.setBackgroundColor(getColor(R.color.head))
+        val space = resources.getDimensionPixelSize(R.dimen.prompt_space)
+        view.statusView.setPadding(space, space, space, space)
         return view
     }
 }

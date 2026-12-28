@@ -43,6 +43,8 @@
     <string name="status_safe">All of it is on the computer.</string>
     <string name="status_unsent">Only on this tablet: %s</string>
     <string name="status_others">The computer does not take: %s</string>
+    <string name="status_unreadable">Cannot be read: %s</string>
+    <string name="status_absent">Missing in the folder: %s</string>
     <string name="status_missing">The folder is not in OOMapper any more.</string>
     <string name="send">Send back</string>
     <string name="send_question_title">Is the map closed in Mapper?</string>
@@ -50,7 +52,7 @@
     <string name="send_now">Saved and closed</string>
     <string name="delete">Delete…</string>
     <string name="delete_question_title">Delete “%s” from the tablet?</string>
-    <string name="delete_question">All files in it are on the computer. The folder is deleted from OOMapper and cannot be brought back.</string>
+    <string name="delete_question">First close the map in Mapper if it is open there. All saved files in it are on the computer. The folder is deleted from OOMapper and cannot be brought back.</string>
     <string name="delete_now">Delete</string>
     <string name="forget">Remove from the list</string>
     <string name="wrong_folder">This is not the folder OOMapper. Choose the folder with exactly this name.</string>
@@ -66,6 +68,7 @@
     <string name="problem_refused">The computer refused: %s</string>
     <string name="problem_not_granted">The app cannot reach the folder OOMapper. Choose it again.</string>
     <string name="problem_not_read">“%s” cannot be read on the tablet. Is it still open in Mapper?</string>
+    <string name="problem_list_lost">The list of fetched projects was damaged. The maps are still in OOMapper. Send changes from them back with the browser.</string>
     <string name="problem_not_written">The tablet could not write or delete “%s”. Is there enough free space?</string>
     <string name="problem_cancelled">Cancelled. Nothing was changed.</string>
     <string name="newer_release">Version %s of this app is out.</string>

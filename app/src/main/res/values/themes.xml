@@ -9,11 +9,31 @@
         <item name="colorOnSurface">@color/ink</item>
         <item name="colorOnSurfaceVariant">@color/label</item>
         <item name="colorSurfaceContainer">@color/bar</item>
+        <item name="colorSurfaceContainerLow">@color/bar</item>
+        <item name="colorSurfaceContainerHigh">@color/ground</item>
+        <item name="colorSurfaceContainerHighest">@color/bar</item>
+        <item name="materialAlertDialogTheme">@style/Dialog.Transfer</item>
         <item name="colorOutline">@color/field_edge</item>
         <item name="colorOutlineVariant">@color/rule</item>
         <item name="colorError">@color/error</item>
         <item name="colorOnError">@color/on_error</item>
         <item name="shapeAppearanceCornerExtraSmall">@style/Shape.Transfer</item>
+    </style>
+    <!-- Orange letters are too pale to read; orange is for the one filled button. -->
+    <style name="Ink" parent="">
+        <item name="colorPrimary">?colorOnSurface</item>
+    </style>
+    <style name="Dialog.Transfer" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorPrimary">?colorOnSurface</item>
+        <item name="shapeAppearanceCornerExtraLarge">@style/Shape.Dialog</item>
+    </style>
+    <style name="Shape.Dialog" parent="ShapeAppearance.Material3.Corner.ExtraLarge">
+        <item name="cornerSize">8dp</item>
+    </style>
+    <!-- The head is dark by day and by night. -->
+    <style name="Head" parent="">
+        <item name="colorControlNormal">@android:color/white</item>
+        <item name="colorOnSurfaceVariant">@android:color/white</item>
     </style>
     <style name="Shape.Transfer" parent="ShapeAppearance.Material3.Corner.ExtraSmall">
         <item name="cornerSize">4dp</item>
@@ -31,6 +51,7 @@
         <item name="android:insetTop">0dp</item>
         <item name="android:insetBottom">0dp</item>
         <item name="android:textColor">?colorOnSurface</item>
+        <item name="iconTint">?colorOnSurface</item>
         <item name="strokeColor">?colorOnSurface</item>
         <item name="shapeAppearance">@style/Shape.Transfer</item>
     </style>

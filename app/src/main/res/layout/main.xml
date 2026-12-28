@@ -5,7 +5,7 @@
 
     <com.google.android.material.appbar.MaterialToolbar android:id="@+id/head"
         android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@color/head"
-        android:minHeight="?actionBarSize" app:menu="@menu/main" app:title="@string/app_name"
+        android:minHeight="?actionBarSize" android:theme="@style/Head" app:menu="@menu/main" app:title="@string/app_name"
         app:titleTextColor="@android:color/white" />
 
     <ScrollView android:id="@+id/scroll" android:layout_width="match_parent" android:layout_height="0dp"
@@ -13,7 +13,7 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content">
 
-        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical"
+        <LinearLayout android:id="@+id/column" android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical"
             android:padding="24dp" app:layout_constraintWidth_max="608dp" app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
 
@@ -92,6 +92,9 @@
 
             <LinearLayout android:id="@+id/connect" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:orientation="vertical" android:visibility="gone">
+                <com.google.android.material.divider.MaterialDivider android:id="@+id/connect_rule"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="32dp"
+                    android:layout_marginBottom="24dp" />
                 <TextView android:layout_width="match_parent"
                     android:layout_height="wrap_content" android:layout_marginTop="0dp"
                     android:textAppearance="?textAppearanceHeadlineSmall" android:text="@string/connect_title" android:accessibilityHeading="true" tools:targetApi="28" />
@@ -100,11 +103,13 @@
                     android:textAppearance="?textAppearanceBodyLarge" android:text="@string/connect_text" android:textColor="?colorOnSurfaceVariant" />
                 <com.google.android.material.button.MaterialButton android:id="@+id/scan" style="@style/Button.Primary"
                     android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="@string/scan" app:icon="@drawable/ic_scan" app:iconGravity="textStart" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/scan_second" style="@style/Button.Secondary"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="@string/scan" app:icon="@drawable/ic_scan" app:iconGravity="textStart" />
                 <TextView android:layout_width="match_parent"
                     android:layout_height="wrap_content" android:layout_marginTop="32dp"
                     android:textAppearance="?textAppearanceTitleMedium" android:text="@string/type_title" android:accessibilityHeading="true" tools:targetApi="28" />
                 <com.google.android.material.textfield.TextInputLayout android:id="@+id/address_box"
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:layout_width="match_parent"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:theme="@style/Ink" android:layout_width="match_parent"
                     android:layout_height="wrap_content" android:layout_marginTop="12dp" android:hint="@string/address"
                     app:helperText="@string/address_example"
                     app:helperTextTextAppearance="?textAppearanceBodyMedium" app:errorTextAppearance="?textAppearanceBodyMedium">
@@ -113,7 +118,7 @@
                         android:inputType="textUri" android:singleLine="true" />
                 </com.google.android.material.textfield.TextInputLayout>
                 <com.google.android.material.textfield.TextInputLayout android:id="@+id/code_box"
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:layout_width="match_parent"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:theme="@style/Ink" android:layout_width="match_parent"
                     android:layout_height="wrap_content" android:layout_marginTop="12dp" android:hint="@string/code"
                     app:helperTextTextAppearance="?textAppearanceBodyMedium" app:errorTextAppearance="?textAppearanceBodyMedium">
                     <com.google.android.material.textfield.TextInputEditText android:id="@+id/code"
@@ -126,10 +131,11 @@
 
             <LinearLayout android:id="@+id/projects" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:orientation="vertical" android:visibility="gone">
-                <com.google.android.material.divider.MaterialDivider android:layout_width="match_parent"
-                    android:layout_height="wrap_content" android:layout_marginTop="32dp" />
+                <com.google.android.material.divider.MaterialDivider android:id="@+id/projects_rule"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="32dp"
+                    android:layout_marginBottom="24dp" />
                 <TextView android:layout_width="match_parent"
-                    android:layout_height="wrap_content" android:layout_marginTop="24dp"
+                    android:layout_height="wrap_content" android:layout_marginTop="0dp"
                     android:textAppearance="?textAppearanceTitleLarge" android:text="@string/projects_title" android:accessibilityHeading="true" tools:targetApi="28" />
                 <LinearLayout android:id="@+id/project_rows" android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:orientation="vertical" />

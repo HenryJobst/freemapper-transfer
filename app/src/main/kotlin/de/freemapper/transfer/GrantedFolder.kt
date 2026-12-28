@@ -36,13 +36,30 @@ class GrantedFolder(
     override fun read(
         project: String,
         path: String,
-    ): InputStream {
-        val entry =
-            "$project/$path".split('/').fold(null as Entry?) { above, name ->
-                find(above?.id ?: root, name) ?: throw TransferException(Problem.NOT_READ, path)
-            }
-        return guarded(Problem.NOT_READ, path) { resolver.openInputStream(document(entry!!.id)) }
-            ?: throw TransferException(Problem.NOT_READ, path)
+    ): InputStream = guarded(Problem.NOT_READ, path) { resolver.openInputStream(document(idOf(project, path))) }
+        ?: throw TransferException(Problem.NOT_READ, path)
+
+    private fun idOf(
+        project: String,
+        path: String,
+    ) = "$project/$path".split('/').fold(root) { above, name ->
+        find(above, name)?.id ?: throw TransferException(Problem.NOT_READ, path)
+    }
+
+    override fun rename(
+        project: String,
+        path: String,
+        name: String,
+    ) {
+        guarded(Problem.NOT_WRITTEN, name) {
+            DocumentsContract.renameDocument(resolver, document(idOf(project, path)), name)
+        }
+        // Android may have made another name of it.
+        if (path.substringBeforeLast('/', "").let { if (it.isEmpty()) name else "$it/$name" } !in
+            files(project).orEmpty()
+        ) {
+            throw TransferException(Problem.NOT_WRITTEN, name)
+        }
     }
 
     override fun write(

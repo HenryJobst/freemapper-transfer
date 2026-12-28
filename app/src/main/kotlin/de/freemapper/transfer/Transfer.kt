@@ -15,9 +15,14 @@ data class Status(
     val unsent: List<String> = emptyList(),
     /** Files the desktop does not take, such as an autosave of OOM. */
     val others: List<String> = emptyList(),
+    /** Files that are there but cannot be read now. */
+    val unreadable: List<String> = emptyList(),
+    /** Maps the app knows that are not there: the person took them away, or Android did not list all. */
+    val absent: List<String> = emptyList(),
 ) {
     /** Whether nothing gets lost with the folder. */
-    val deletable get() = !missing && unsent.isEmpty() && others.isEmpty()
+    val deletable
+        get() = !missing && unsent.isEmpty() && others.isEmpty() && unreadable.isEmpty() && absent.isEmpty()
 }
 
 /** Hears how far a transfer is, in bytes. It may throw to stop it. */
@@ -48,18 +53,23 @@ class Transfer(
         var done = 0L
         projects.begin(target)
         try {
-            // The maps come last: without one there is nothing yet to open in OOM.
-            for (file in info.files.sortedBy { isMap(it.path) }) {
+            for (file in info.files) {
                 if (!reuse(info.id, file, target)) load(desktop, file, target) { progress.at(done + it, total) }
                 done += file.size
                 progress.at(done, total)
             }
             val files = info.files.associate { it.path to FileState(it.sha256) }
-            return Project(target, info.id, info.name, now(), files).also(projects::finish)
+            val project = Project(target, info.id, info.name, now(), files)
+            // From here on the folder stays: once a map has its name, the person can draw in it.
+            projects.add(project)
+            nameMaps(target)
+            projects.end()
+            return project
         } catch (e: TransferException) {
+            if (projects.all.any { it.folder == target }) throw e
             try {
                 folder.delete(target)
-                projects.abandon()
+                projects.end()
             } catch (_: TransferException) {
                 // Still named as unfinished, so the next clean() tries again. The first failure is the one to tell.
             }
@@ -67,18 +77,49 @@ class Transfer(
         }
     }
 
-    /** Removes what a fetch left when the app was ended meanwhile. */
+    /** Completes or removes what a fetch left when the app was ended meanwhile. */
     fun clean() {
         val left = projects.unfinished ?: return
-        // With a map in it the person may have begun to draw.
-        if (folder.files(left)?.none(::isMap) == true) folder.delete(left)
-        projects.abandon()
+        if (projects.all.any { it.folder == left }) {
+            nameMaps(left)
+        } else if (folder.files(left)?.none(::isMap) == true) {
+            folder.delete(left)
+        }
+        projects.end()
+    }
+
+    /** Gives the fetched maps their names. Until then there is nothing to open in OOM. */
+    private fun nameMaps(target: String) {
+        for (path in folder.files(target).orEmpty()) {
+            if (path.endsWith(PART) &&
+                isMap(path.removeSuffix(PART))
+            ) {
+                folder.rename(target, path, path.removeSuffix(PART))
+            }
+        }
+    }
+
+    /** Throws when the folder cannot be reached. */
+    fun reach() {
+        folder.names()
     }
 
     fun status(project: Project): Status {
         val paths = folder.files(project.folder) ?: return Status(missing = true)
-        val (accepted, others) = paths.sorted().partition(::isAccepted)
-        return Status(unsent = accepted.filter { hash(project, it) != project.files[it]?.known }, others = others)
+        val unreadable = mutableListOf<String>()
+        val changed =
+            paths.sorted().filter {
+                try {
+                    hash(project, it) != project.files[it]?.known
+                } catch (e: TransferException) {
+                    if (e.problem != Problem.NOT_READ) throw e
+                    unreadable += it
+                    false
+                }
+            }
+        val (unsent, others) = changed.partition(::isAccepted)
+        val absent = project.files.keys.filter { it !in paths && (isMap(it) || paths.isEmpty()) }
+        return Status(unsent = unsent, others = others, unreadable = unreadable, absent = absent)
     }
 
     /** Sends the unsent files of [project]; null when there are none. What fails leaves them unsent. */
@@ -90,7 +131,9 @@ class Transfer(
         val info = desktop.info()
         if (info.id != project.id) throw TransferException(Problem.OTHER_PROJECT, info.name)
         val current = rebased(project, info)
-        val paths = status(current).unsent
+        val status = status(current)
+        status.unreadable.firstOrNull()?.let { throw TransferException(Problem.NOT_READ, it) }
+        val paths = status.unsent
         if (paths.isEmpty()) return null
         try {
             val sent = pack(current, paths)
@@ -112,7 +155,17 @@ class Transfer(
     fun delete(project: Project): Boolean {
         val status = status(project)
         if (!status.deletable && !status.missing) return false
-        if (!status.missing) folder.delete(project.folder)
+        if (!status.missing) {
+            // Reading all of it took a while. OOM may have saved meanwhile, so the maps are read once more.
+            val paths = folder.files(project.folder).orEmpty()
+            val changed =
+                paths.any {
+                    it !in project.files ||
+                        (isMap(it) && hash(project, it) != project.files[it]?.known)
+                }
+            if (changed) return false
+            folder.delete(project.folder)
+        }
         projects.forget(project.folder)
         return true
     }
@@ -184,6 +237,8 @@ class Transfer(
             desktop.file(file.path) { from ->
                 write(target, file.path, from, Problem.BROKEN) {
                     size += it
+                    // More than announced would fill the tablet.
+                    if (size > file.size) throw TransferException(Problem.CHECKSUM, file.path)
                     onBytes(size)
                 }
             }
@@ -198,7 +253,7 @@ class Transfer(
         readProblem: Problem,
         onBytes: (Int) -> Unit = {},
     ): String = orStop(Problem.NOT_WRITTEN, path) {
-        folder.write(target, path).use { copy(from, it, path, readProblem, onBytes) }
+        folder.write(target, if (isMap(path)) path + PART else path).use { copy(from, it, path, readProblem, onBytes) }
     }
 
     private fun hash(
@@ -222,6 +277,8 @@ class Transfer(
 
     private companion object {
         val FORBIDDEN = Regex("""[\\/:*?"<>|\p{Cntrl}]""")
+        const val PART = ".part"
+        val NOT_PLAIN = Regex("""\.\.|[\\/:\p{Cntrl}]""")
         val ACCEPTED = setOf("omap", "xmap", "ocd", "gpx", "png", "jpg", "pgw", "jgw")
 
         fun isMap(path: String) = '/' !in path && path.endsWith(".omap", ignoreCase = true)
@@ -229,7 +286,8 @@ class Transfer(
         /** Whether the desktop takes [path] back; the same rule as there. */
         fun isAccepted(path: String): Boolean {
             val name = path.removePrefix("templates/")
-            return '/' !in name && !name.startsWith('.') && name.substringAfterLast('.', "").lowercase() in ACCEPTED
+            return !name.startsWith('.') && !NOT_PLAIN.containsMatchIn(name) &&
+                name.substringAfterLast('.', "").lowercase() in ACCEPTED
         }
     }
 }

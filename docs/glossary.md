@@ -17,4 +17,5 @@ Binding terms for code and documentation. New terms are added **here first**, th
 | zurückschicken | send back | geänderte Dateien vom Tablet an den Rechner geben | |
 | Rücklauf | return | die Dateien, die in einem Schritt zurückkommen | |
 | Ausgangsstand | base | der Stand einer Datei beim Holen; daran erkennt der Rechner, ob auch dort geändert wurde | `base` |
+| ungesendet | unsent | der Stand einer Datei, den der Rechner noch nicht hat | `unsent` |
 | Projektordner | project folder | Ordner eines geholten Projekts in `OOMapper` | |

@@ -12,6 +12,9 @@
         <TextView android:id="@+id/status" android:layout_width="0dp" android:layout_height="wrap_content"
             android:layout_marginStart="12dp" android:layout_weight="1" android:textAppearance="?textAppearanceBodyLarge" />
     </LinearLayout>
+    <com.google.android.material.button.MaterialButton android:id="@+id/send_first" style="@style/Button.Primary"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp"
+        android:text="@string/send" />
     <com.google.android.material.button.MaterialButton android:id="@+id/send" style="@style/Button.Secondary"
         android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="36dp"
         android:layout_marginTop="8dp" android:text="@string/send" />

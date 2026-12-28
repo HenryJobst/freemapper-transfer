@@ -4,6 +4,7 @@ package de.freemapper.transfer
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.graphics.Color
+import android.graphics.Rect
 import android.os.Bundle
 import android.provider.DocumentsContract
 import android.text.format.Formatter
@@ -13,12 +14,12 @@ import android.view.inputmethod.EditorInfo
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.doOnNextLayout
 import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -30,11 +31,14 @@ import de.freemapper.transfer.databinding.ProjectBinding
 
 /** The one screen: the next step on top, the projects on this tablet below. */
 class MainActivity : AppCompatActivity() {
-    private val model by viewModels<TransferModel>()
+    private lateinit var model: TransferModel
     private lateinit var views: MainBinding
 
     /** What the scanner or a button says, until the next work. */
     private var remark: String? = null
+
+    /** What the rows of the projects show. */
+    private var shownRows: List<Any?>? = null
 
     private val scan =
         registerForActivityResult(ScanContract()) { answer ->
@@ -54,6 +58,8 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT))
         super.onCreate(savedInstanceState)
+        model = TransferModel.of(this)
+        model.askForRelease()
         views = MainBinding.inflate(layoutInflater)
         setContentView(views.root)
         ViewCompat.setOnApplyWindowInsetsListener(views.root) { _, insets ->
@@ -61,6 +67,8 @@ class MainActivity : AppCompatActivity() {
             val keys = insets.getInsets(WindowInsetsCompat.Type.ime())
             views.head.updatePadding(left = bars.left, top = bars.top, right = bars.right)
             views.scroll.updatePadding(left = bars.left, right = bars.right, bottom = maxOf(bars.bottom, keys.bottom))
+            // Only the next layout knows how much room the keyboard leaves.
+            if (views.code.hasFocus()) views.scroll.doOnNextLayout { showCodeField() }
             insets
         }
         remark = savedInstanceState?.getString("remark")
@@ -73,9 +81,10 @@ class MainActivity : AppCompatActivity() {
         outState.putString("remark", remark)
     }
 
-    override fun onStart() {
-        super.onStart()
-        model.look()
+    /** Also comes when Mapper stands beside this app on a split screen, where no other callback does. */
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) model.look()
     }
 
     private fun listen() {
@@ -96,11 +105,12 @@ class MainActivity : AppCompatActivity() {
             val storage = "com.android.externalstorage.documents"
             start { pickFolder.launch(DocumentsContract.buildDocumentUri(storage, "primary:${TransferModel.FOLDER}")) }
         }
-        views.scan.setOnClickListener { scan.launch(options()) }
+        for (button in listOf(views.scan, views.scanSecond)) button.setOnClickListener { scan.launch(options()) }
         views.typeConnect.setOnClickListener { connectTyped() }
         views.code.setOnEditorActionListener { _, action, _ ->
             (action == EditorInfo.IME_ACTION_DONE).also { if (it) connectTyped() }
         }
+        views.code.setOnFocusChangeListener { _, has -> if (has) showCodeField() }
         views.cancel.setOnClickListener { model.cancel() }
         views.sharedSecond.setOnClickListener { start(model::fetch) }
         views.disconnect.setOnClickListener { start(model::disconnect) }
@@ -117,6 +127,17 @@ class MainActivity : AppCompatActivity() {
         .setOrientationLocked(false)
         // Terminals draw the code light on dark: look for both.
         .addExtra(Intents.Scan.SCAN_TYPE, Intents.Scan.MIXED_SCAN)
+
+    /** Keeps the field and its button above the keyboard. */
+    private fun showCodeField() {
+        views.scroll.post {
+            val button = Rect(0, 0, views.typeConnect.width, views.typeConnect.height)
+            views.scroll.offsetDescendantRectToMyCoords(views.typeConnect, button)
+            // The view itself does not count its padding, and there the keyboard lies.
+            val hidden = button.bottom - (views.scroll.scrollY + views.scroll.height - views.scroll.paddingBottom)
+            if (hidden > 0) views.scroll.smoothScrollBy(0, hidden)
+        }
+    }
 
     private fun connectTyped() {
         val address = ShareAddress.parse(views.address.text.toString())
@@ -192,10 +213,36 @@ class MainActivity : AppCompatActivity() {
         notice((remark ?: outcome?.let(::sentence)).takeIf { screen.work == null }, good)
         views.newer.isVisible = screen.newerRelease != null
         views.newerText.text = getString(R.string.newer_release, screen.newerRelease)
-        views.projects.isVisible = screen.projects.isNotEmpty()
+        showProjects(screen, step === views.connect)
         views.projectsMapper.isVisible = step !== views.fetched
+    }
+
+    /** Lists the projects. While nothing is connected, one with unsent files goes first: sending is the next step. */
+    private fun showProjects(
+        screen: Screen,
+        free: Boolean,
+    ) {
+        val next = screen.projects.firstOrNull { (_, status) -> free && !status?.unsent.isNullOrEmpty() }?.first
+        val order = if (next != null) listOf(views.projects, views.connect) else listOf(views.connect, views.projects)
+        if (views.column.indexOfChild(order[0]) > views.column.indexOfChild(order[1])) {
+            views.column.removeView(order[1])
+            views.column.addView(order[1])
+        }
+        views.projects.isVisible = screen.granted && screen.projects.isNotEmpty()
+        views.projectsRule.isVisible = next == null
+        views.connectRule.isVisible = next != null
+        views.scan.isVisible = next == null
+        views.scanSecond.isVisible = next != null
+        // Built again at every percent, the rows would lose the place of TalkBack.
+        val rows = listOf(screen.projects, screen.work == null, next)
+        if (rows == shownRows) return
+        shownRows = rows
         views.projectRows.removeAllViews()
-        for ((project, status) in screen.projects) showProject(project.folder, status, screen.work == null)
+        for ((project, status) in screen.projects) {
+            // Nobody looks at the files while a transfer runs, so nothing says then that they are safe.
+            val sure = status?.takeUnless { screen.work != null && it.deletable }
+            showProject(project.folder, sure, screen.work == null, isNext = project == next)
+        }
     }
 
     private fun showWork(screen: Screen) {
@@ -209,7 +256,7 @@ class MainActivity : AppCompatActivity() {
             }
         // Set again, TalkBack would read it again.
         if (views.workingText.text != getString(text)) views.workingText.setText(text)
-        views.cancel.isVisible = screen.work != Work.CONNECT
+        views.cancel.isVisible = screen.work != Work.CONNECT && !screen.uploaded
         views.progress.run {
             // Material refuses to change to a counting bar while it is seen.
             val counts = screen.percent != null
@@ -235,6 +282,7 @@ class MainActivity : AppCompatActivity() {
         val size = Formatter.formatShortFileSize(this, info.files.sumOf { it.size })
         val count = resources.getQuantityString(R.plurals.files, info.files.size, info.files.size)
         views.sharedTitle.text = info.name
+        views.code.text?.clear()
         views.sharedText.text =
             listOfNotNull(
                 getString(R.string.shared_text, count, size),
@@ -249,6 +297,7 @@ class MainActivity : AppCompatActivity() {
         folder: String,
         status: Status?,
         idle: Boolean,
+        isNext: Boolean,
     ) {
         val row = ProjectBinding.inflate(layoutInflater, views.projectRows, true)
         row.name.text = folder
@@ -269,6 +318,10 @@ class MainActivity : AppCompatActivity() {
                 else -> {
                     listOfNotNull(
                         status.unsent.ifEmpty { null }?.let { getString(R.string.status_unsent, it.joinToString()) },
+                        status.unreadable.ifEmpty { null }?.let {
+                            getString(R.string.status_unreadable, it.joinToString())
+                        },
+                        status.absent.ifEmpty { null }?.let { getString(R.string.status_absent, it.joinToString()) },
                         status.others.ifEmpty { null }?.let { getString(R.string.status_others, it.joinToString()) },
                     )
                 }
@@ -284,17 +337,17 @@ class MainActivity : AppCompatActivity() {
             },
         )
         row.icon.setColorFilter(getColor(if (safe) R.color.info else R.color.error))
-        row.send.isVisible = !status?.unsent.isNullOrEmpty()
-        row.send.isEnabled = idle
-        row.send.setOnClickListener { askAndSend(folder) }
-        row.delete.isVisible = status != null && (status.deletable || status.missing)
-        row.delete.isEnabled = idle
+        val send = if (isNext) row.sendFirst else row.send
+        row.sendFirst.isVisible = idle && isNext
+        row.send.isVisible = idle && !isNext && !status?.unsent.isNullOrEmpty()
+        send.setOnClickListener { askAndSend(folder) }
+        row.delete.isVisible = idle && status != null && (status.deletable || status.missing)
         row.delete.setText(if (status?.missing == true) R.string.forget else R.string.delete)
         row.delete.setOnClickListener {
             if (status?.missing == true) start { model.delete(folder) } else askAndDelete(folder)
         }
         // TalkBack reads the buttons of many rows: say which one.
-        row.send.contentDescription = "${getString(R.string.send)}, $folder"
+        send.contentDescription = "${getString(R.string.send)}, $folder"
         row.delete.contentDescription = "${row.delete.text}, $folder"
     }
 
@@ -340,6 +393,7 @@ class MainActivity : AppCompatActivity() {
         Problem.REFUSED -> getString(R.string.problem_refused, detail)
         Problem.NOT_GRANTED -> getString(R.string.problem_not_granted)
         Problem.NOT_READ -> getString(R.string.problem_not_read, detail)
+        Problem.LIST_LOST -> getString(R.string.problem_list_lost)
         Problem.NOT_WRITTEN -> getString(R.string.problem_not_written, detail)
         Problem.CANCELLED -> getString(R.string.problem_cancelled)
     }

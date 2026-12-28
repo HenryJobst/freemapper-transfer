@@ -1,7 +1,7 @@
 # Architecture of freemapper-transfer
 
-This document follows the [arc42](https://arc42.org) template, version 8. The app is in development: parts marked
-*planned* are designed but not built. Decisions are in the [ADRs](adr/README.md), terms in the [glossary](glossary.md).
+This document follows the [arc42](https://arc42.org) template, version 8. There is no
+release yet. Decisions are in the [ADRs](adr/README.md), terms in the [glossary](glossary.md).
 
 ## 1. Introduction and goals
 
@@ -11,13 +11,13 @@ project to the tablet and the changed files back.
 
 ### Requirements
 
-| Requirement | State |
-|---|---|
-| Connect to the desktop by scanning a QR code, or by typing address and six-digit code | address built, code planned |
-| Fetch a project with all its templates into the folder where OOM finds it | planned |
-| Send back only the files that changed | planned |
-| Offer to delete an older copy of a project once everything in it is sent | planned |
-| Say when a newer release exists | planned |
+| Requirement |
+|---|
+| Connect to the desktop by scanning a QR code, or by typing address and six-digit code |
+| Fetch a project with all its templates into the folder where OOM finds it |
+| Send back only the files that changed |
+| Offer to delete an older copy of a project once everything in it is sent |
+| Say when a newer release exists |
 
 Drawing, merging parallel edits, a cloud and an iPad version are out of scope.
 
@@ -72,16 +72,16 @@ flowchart LR
     app <-->|Storage Access Framework| folder
     oom <-->|reads and saves maps| folder
     share <--> project
-    app -.->|planned: is there a newer release?| github
+    app -.->|is there a newer release?| github
 ```
 
-| Neighbour | Exchange | State |
-|---|---|---|
-| `freemapper share` | Protocol version 1 over HTTP: `GET info`, `GET file/<path>` and `POST return` below the token, `POST /code` outside it. Its reference will be `docs/transfer-protocol.md` in freemapper. | planned on both sides |
-| Folder `OOMapper` | Files of the project, read and written through the granted folder | planned; proved with a prototype |
-| OOM | Shares only the folder with the app | exists |
-| GitHub releases | One question a day for a newer version; can be switched off and sends no project data | planned |
-| Camera | Picture of the QR code, read on the device | built |
+| Neighbour | Exchange |
+|---|---|
+| `freemapper share` | Protocol version 1 over HTTP: `GET info`, `GET file/<path>` and `POST return` below the token, `POST /code` outside it. Its reference is `docs/transfer-protocol.md` in freemapper. |
+| Folder `OOMapper` | Files of the project, read and written through the granted folder |
+| OOM | Shares only the folder with the app |
+| GitHub releases | One question a day for a newer version; can be switched off and sends no project data |
+| Camera | Picture of the QR code, read on the device |
 
 ## 4. Solution strategy
 
@@ -98,45 +98,54 @@ flowchart LR
 flowchart TB
     subgraph screens[Android classes]
         main[MainActivity]
-        scanner[CaptureActivity<br/>zxing-android-embedded]
-        folder[Folder<br/>planned]
+        scanner[ScanActivity<br/>zxing-android-embedded]
+        model[TransferModel]
+        granted[GrantedFolder]
     end
     subgraph logic[Logic without Android]
         address[ShareAddress]
-        protocol[Protocol<br/>planned]
-        projects[Projects<br/>planned]
-        transfer[Transfer<br/>planned]
+        protocol[Protocol]
+        projects[Projects]
+        transfer[Transfer]
+        folder[Folder<br/>interface]
+        releases[Releases]
     end
     main --> scanner
     main --> address
-    main --> transfer
+    main --> model
+    model --> transfer
+    model --> releases
+    granted -.->|implements| folder
     transfer --> protocol
     transfer --> projects
     transfer --> folder
     protocol --> address
 ```
 
-| Block | Responsibility | State |
-|---|---|---|
-| `MainActivity` | The start screen: scan, type, show the result | built |
-| `CaptureActivity` | Camera picture and reading of the code; comes from the library | built |
-| `ShareAddress` | Reads a scanned link or a typed address and refuses everything outside a local network | built |
-| `Protocol` | Requests and answers of protocol version 1 | planned |
-| `Projects` | Fetched projects with base and last content sent per file; decides what is unsent | planned |
-| `Transfer` | The course of a fetch and of a return | planned |
-| `Folder` | Files in `OOMapper` through the Storage Access Framework; `Transfer` sees it as an interface | planned |
+| Block | Responsibility |
+|---|---|
+| `MainActivity` | The one screen: folder, connection, progress, results and the projects on the tablet |
+| `TransferModel` | Runs one transfer after the other on a thread of its own and holds what the screen shows, also when the tablet is turned |
+| `ScanActivity` | Camera picture and reading of the code with the library |
+| `ShareAddress` | Reads a scanned link or a typed address and refuses everything outside a local network |
+| `Protocol` | Requests and answers of protocol version 1 |
+| `Projects` | Fetched projects with base and last content sent per file; decides what is unsent ([ADR 0011](adr/0011-what-counts-as-sent.md)) |
+| `Transfer` | The course of a fetch and of a return |
+| `Folder` | The interface through which `Transfer` sees `OOMapper`; tests use one in memory |
+| `GrantedFolder` | `Folder` on the Storage Access Framework |
+| `Releases` | Asks GitHub for the newest release |
 
 All code is in the module `app`, package `de.freemapper.transfer`.
 
 ## 6. Runtime view
 
-### Connect (built)
+### Connect
 
 `MainActivity` starts the scanner. `ShareAddress.parse` checks the text of the code. It returns host, port and token,
 or nothing when the text is not a link of `freemapper share` in a local network. A typed address goes the same way but
-has no token; the six-digit code will be exchanged for one (planned).
+has no token, so the app exchanges the six-digit code for one. Then it asks for the project.
 
-### Fetch (planned)
+### Fetch
 
 ```mermaid
 sequenceDiagram
@@ -160,14 +169,17 @@ sequenceDiagram
 ```
 
 If the connection breaks, the app removes the unfinished folder and says so. Older folders stay as they are.
+A map gets its name only when everything has arrived and the project is in the list of the app. If the app ends before
+that, the next start completes or removes the folder.
 
-### Send back (planned)
+### Send back
 
 ```mermaid
 sequenceDiagram
     participant A as App
     participant D as freemapper share
     participant P as Project folder
+    A->>D: GET info
     A->>A: find files that differ from base and last sent
     A->>D: POST return, ZIP with return.json
     D->>P: keep all of it in returns/
@@ -186,12 +198,12 @@ same network, at home or on a hotspot.
 
 | Where | What |
 |---|---|
-| Tablet | The APK. Its own storage will hold the list of projects with bases and what was sent. It is left out of Android's backups. |
+| Tablet | The APK. Its own storage holds the list of projects with bases and what was sent. It is left out of Android's backups. |
 | Tablet, shared storage | The project folders in `OOMapper`. They stay when the app is removed. |
-| Desktop | `freemapper share <dir>`, preferred port 8770 or the next free one (planned) |
+| Desktop | `freemapper share <dir>`, preferred port 8770 or the next free one |
 | GitHub | Source, CI and, after the first release, the signed APK |
 
-CI builds a debug APK on Linux and runs format, lint, unit tests and the gates of `scripts/check.sh`
+CI builds a debug APK and an unsigned release APK on Linux and runs format, lint, unit tests with coverage and the gates of `scripts/check.sh`
 ([ADR 0005](adr/0005-housekeeping-gates.md)). The first release will come from a workflow that waits for the
 maintainer's approval.
 
@@ -199,7 +211,7 @@ maintainer's approval.
 
 ### Security
 
-HTTP in the local network is not encrypted, so the manual will advise a home network or the person's own hotspot. The
+HTTP in the local network is not encrypted, so the manual advises a home network or the person's own hotspot. The
 token, 32 hexadecimal digits, is in the address and is valid while the share runs. The app shows host and port and
 never the token. Addresses outside the private and link-local ranges are refused, so a foreign QR code cannot send the
 app to the internet.
@@ -221,7 +233,9 @@ Material 3 decides the structure, the suite's signage look the colours and picto
 
 ### Tests
 
-Unit tests run on the desktop without a device. Screens are checked by eye in the emulator, in light and dark, with
+Unit tests run on the desktop without a device, against a small server and a folder in memory; one test talks to
+the real `freemapper share` when the environment names the program. `scripts/check.sh coverage` holds the logic to 90 %
+of its lines ([ADR 0012](adr/0012-a-limit-for-the-coverage-of-the-logic.md)). Screens are checked by eye in the emulator, in light and dark, with
 large type and in both languages. A round trip with a real project on a tablet precedes a release.
 
 ## 9. Architecture decisions
@@ -250,8 +264,8 @@ The [index of the ADRs](adr/README.md#index) lists them all. Two shape the struc
 | `zxing-android-embedded` had its last release in 2021 | A new Android version may break the scanner | Only one call uses it; typing remains |
 | Google asks developers outside Google Play to register, worldwide planned for 2027 | Installing from GitHub may become harder | The maintainer decides before the first release |
 | Loss of the signing key | No update can be installed over the old app | Backup kept by the maintainer (planned) |
-| Transfer without encryption | Someone in the same network could read along | Token, and advice in the manual (planned) |
-| No coverage or complexity gate yet | A gap in the tests is not reported | Coverage comes with the transfer logic ([ADR 0005](adr/0005-housekeeping-gates.md)) |
+| Transfer without encryption | Someone in the same network could read along | Token, and advice in the manual |
+| Coverage does not measure the Android classes, and there is no complexity gate | A mistake in the screens or in the granted folder is not reported | A look in the emulator and a round trip on a tablet before a release |
 
 ## 12. Glossary
 

@@ -9,6 +9,10 @@ Hier stehen alle wichtigen Änderungen an freemapper-transfer, die neueste zuers
 
 ### Hinzugefügt
 
+- Die App holt ein Projekt vom Rechner in den Ordner `OOMapper`, jedes Mal in einen neuen Unterordner, und prüft jede Datei.
+- Sie schickt die geänderten und neuen Dateien zurück und sagt, was der Rechner damit gemacht hat.
+- Ein Projekt lässt sich vom Tablet löschen, sobald alles davon auf dem Rechner ist.
+- Einmal am Tag fragt sie bei GitHub nach einer neuen Version. Das lässt sich im Menü abschalten.
 - Die App liest die Adresse des Rechners aus einem QR-Code, mit eingebautem Scanner. Ohne Kamera lässt sie sich
-  eintippen. Angenommen werden nur Adressen aus dem lokalen Netz.
+  eintippen, zusammen mit dem sechsstelligen Code. Angenommen werden nur Adressen aus dem lokalen Netz.
 - README und Handbuch zeigen Bilder der App, die README außerdem Downloads, Codezeilen und KI-Aufwand.

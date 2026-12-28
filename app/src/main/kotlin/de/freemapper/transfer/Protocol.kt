@@ -71,7 +71,7 @@ class Desktop(
                 List(list.length()) { list.getJSONObject(it) }.map {
                     val path = it.getString("path")
                     if (!isSafe(path)) throw TransferException(Problem.REFUSED, path)
-                    SharedFile(path, it.getLong("size"), it.getString("sha256"))
+                    SharedFile(path, it.getLong("size").coerceAtLeast(0), it.getString("sha256"))
                 }
             Info(project.getString("id"), project.getString("name"), files)
         }
@@ -139,9 +139,18 @@ class Desktop(
         setRequestProperty("Accept-Language", Locale.getDefault().toLanguageTag())
     }
 
+    @Volatile private var current: HttpURLConnection? = null
+
+    /** Breaks off what is under way, from another thread. */
+    fun stop() {
+        current?.disconnect()
+    }
+
     private inline fun <T> HttpURLConnection.talk(work: HttpURLConnection.() -> T): T = try {
+        current = this
         work()
     } finally {
+        current = null
         disconnect()
     }
 
