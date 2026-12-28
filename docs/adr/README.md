@@ -50,3 +50,4 @@ Keep an ADR between 10 and 30 lines. Write it in English and use the terms from 
 | [0010](0010-readme-badges-as-in-the-suite.md) | README badges and AI cost as in the suite | Accepted | 2026-12-28 |
 | [0011](0011-what-counts-as-sent.md) | What counts as sent | Accepted | 2026-12-28 |
 | [0012](0012-a-limit-for-the-coverage-of-the-logic.md) | A limit for the coverage of the logic | Accepted | 2026-12-28 |
+| [0013](0013-releases-are-signed-behind-an-approval.md) | Releases are signed behind an approval | Accepted | 2026-12-28 |
