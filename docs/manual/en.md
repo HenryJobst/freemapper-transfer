@@ -30,6 +30,10 @@ the computer. The first time, Android asks whether the app may use the camera.
 
 ![Start screen with the button "Scan code" and the fields for address and code](images/connect-en.webp)
 
+Hold the tablet so that the whole code is inside the bright frame. The app reads it by itself and connects.
+
+![The scanner: the code on the screen of the computer is inside the bright frame](images/scan-en.webp)
+
 Without a camera, type the address and the six digits shown on the computer and tap "Connect".
 
 The transfer is not encrypted. Use it at home or on your own hotspot, not in an open Wi-Fi.

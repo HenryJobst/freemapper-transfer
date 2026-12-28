@@ -31,6 +31,10 @@ Rechner. Beim ersten Mal fragt Android, ob die App die Kamera benutzen darf.
 
 ![Startseite mit dem Knopf „Code scannen“ und den Feldern für Adresse und Code](images/connect-de.webp)
 
+Halte das Tablet so, dass der ganze Code im hellen Rahmen liegt. Die App liest ihn von selbst und verbindet sich.
+
+![Der Scanner: Der Code auf dem Bildschirm des Rechners liegt im hellen Rahmen](images/scan-de.webp)
+
 Ohne Kamera gibst du die Adresse und die sechs Ziffern ein, die am Rechner stehen, und tippst auf „Verbinden“.
 
 Die Übertragung ist nicht verschlüsselt. Nutze sie zu Hause oder über deinen eigenen Hotspot, nicht in einem offenen
