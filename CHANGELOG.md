@@ -9,6 +9,7 @@ Hier stehen alle wichtigen Änderungen an freemapper-transfer, die neueste zuers
 
 ### Dokumentation
 
+- Unterstützen geht jetzt auch über [Ko-fi](https://ko-fi.com/freemapper), ohne GitHub-Konto.
 - README und Handbuch sagen jetzt, dass die App nur für die Weiterbearbeitung mit OpenOrienteering Mapper gedacht ist.
 
 ## [0.1.0] - 2026-12-28
