@@ -12,7 +12,7 @@
 #   links      internal links and anchors resolve (lychee, offline)
 #   actions    every action in `.github/workflows` hangs on a commit
 #   adr        `docs/adr/README.md` lists exactly the ADRs that exist
-#   changelog  `CHANGELOG.md` and `CHANGELOG.en.md` match each other and the version of the app
+#   changelog  `CHANGELOG.de.md` and `CHANGELOG.md` match each other and the version of the app
 #   languages  every bilingual document has its other half, and the app has the same texts in both languages
 #   tests      `docs/tests.json` names the number of tests the sources declare
 #   badges     the README badges match the repository's data
@@ -40,7 +40,7 @@ gate_spdx() {
 }
 
 gate_typos() {
-  files '*.md' | grep -E '(\.en\.md|/en\.md|^AGENTS\.md|^CLAUDE\.md|^DESIGN\.md|^PRODUCT\.md|^docs/architecture\.md|^docs/adr/.*)$' |
+  files '*.md' | grep -E '(^(README|CHANGELOG|CONTRIBUTING)\.md$|/en\.md|^AGENTS\.md|^CLAUDE\.md|^DESIGN\.md|^PRODUCT\.md|^docs/architecture\.md|^docs/adr/.*)$' |
     typos --config _typos.toml --force-exclude --format brief --file-list - || report "typos found a misspelling"
 }
 
@@ -71,9 +71,9 @@ gate_adr() {
 gate_changelog() {
   local version de en
   version=$(sed -n 's/.*versionName = "\(.*\)"/\1/p' app/build.gradle.kts)
-  de=$(grep -E '^## \[' CHANGELOG.md | sed -e 's/Unveröffentlicht/Unreleased/' -e 's/ - .*//')
-  en=$(grep -E '^## \[' CHANGELOG.en.md | sed -e 's/ - .*//')
-  [ "$de" = "$en" ] || report "CHANGELOG.md and CHANGELOG.en.md name different versions"
+  de=$(grep -E '^## \[' CHANGELOG.de.md | sed -e 's/Unveröffentlicht/Unreleased/' -e 's/ - .*//')
+  en=$(grep -E '^## \[' CHANGELOG.md | sed -e 's/ - .*//')
+  [ "$de" = "$en" ] || report "CHANGELOG.de.md and CHANGELOG.md name different versions"
   # Before the first release there is only the open section.
   [ "$en" = '## [Unreleased]' ] || grep -qF "## [$version]" <<<"$en" || report "the changelogs have no section for $version"
 }
@@ -81,7 +81,7 @@ gate_changelog() {
 gate_languages() {
   local name keys_de keys_en
   for name in README CHANGELOG CONTRIBUTING; do
-    [ -f "$name.md" ] && [ -f "$name.en.md" ] || report "$name.md or $name.en.md is missing"
+    [ -f "$name.md" ] && [ -f "$name.de.md" ] || report "$name.md or $name.de.md is missing"
   done
   [ "$(grep -cE '^#+ ' docs/manual/de.md)" = "$(grep -cE '^#+ ' docs/manual/en.md)" ] ||
     report "docs/manual/de.md and en.md have different numbers of headings"

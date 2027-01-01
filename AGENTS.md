@@ -1,8 +1,8 @@
 # freemapper-transfer for AI agents
 
 freemapper-transfer is an Android app that fetches a [freemapper](https://github.com/HenryJobst/freemapper) project
-from the computer to a tablet and sends the changed files back. People read [README.en.md](README.en.md) (English) or
-[README.md](README.md) (German); the [manual](docs/manual/en.md) has the details.
+from the computer to a tablet and sends the changed files back. People read [README.md](README.md) (English) or
+[README.de.md](README.de.md) (German); the [manual](docs/manual/en.md) has the details.
 
 The person downloads `freemapper-transfer-<tag>.apk` from the
 [newest release](https://github.com/HenryJobst/freemapper-transfer/releases/latest) on the tablet; the manual has the

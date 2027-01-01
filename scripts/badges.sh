@@ -35,8 +35,8 @@ block() {
 }
 
 failed=0
-for document in README.md README.en.md; do
-  if [ "$document" = README.md ]; then
+for document in README.md README.de.md; do
+  if [ "$document" = README.de.md ]; then
     names=(Lizenz Version Downloads downloads.json)
   else
     names=(License version downloads downloads.en.json)
