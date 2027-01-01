@@ -9,6 +9,7 @@ All notable changes to freemapper-transfer, newest first. The format follows
 
 ### Documentation
 
+- The two badges for GitHub Sponsors and Ko-fi in the README are one now, "Support: GitHub Sponsors · Ko-fi".
 - You can now also support the project through [Ko-fi](https://ko-fi.com/freemapper), without a GitHub account.
 - The README and the manual now say that the app is only for going on in OpenOrienteering Mapper.
 
