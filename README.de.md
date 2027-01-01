@@ -15,8 +15,7 @@
 <!-- claude-cost:end -->
 [Was die Zahl bedeutet](docs/ai-cost/README.md). Die App entsteht bisher in Sitzungen, die in freemapper gestartet wurden; ihr Aufwand zählt dort mit.
 
-[![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/HenryJobst)
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-freemapper-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/freemapper)
+[![Unterstützen über GitHub Sponsors oder Ko-fi](https://img.shields.io/badge/Unterst%C3%BCtzen-GitHub%20Sponsors%20%C2%B7%20Ko--fi-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/HenryJobst/freemapper/blob/main/README.de.md#projekt-unterstützen)
 
 <p align="center"><a href="docs/manual/de.md"><img src="docs/manual/images/overview-de.webp" alt="Drei Tablets: Die App liest den QR-Code am Rechner, OpenOrienteering Mapper zeigt die Karte des Parks Sanssouci zum Zeichnen, die App bietet an, die geänderte Karte zurückzuschicken" width="860"></a><br><sub>Vom Rechner aufs Tablet und zurück. Ein Klick öffnet das <a href="docs/manual/de.md">Handbuch</a>. Karte: © OpenStreetMap-Mitwirkende (ODbL), © GeoBasis-DE/LGB 2025, dl-de/by-2-0, Daten geändert.</sub></p>
 
