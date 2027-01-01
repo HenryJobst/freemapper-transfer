@@ -14,7 +14,7 @@ Du brauchst drei Programme:
 | Gerät | Programm | Woher |
 |---|---|---|
 | Tablet mit Android 8 oder neuer | OpenOrienteering Mapper | [Downloads von Mapper](https://github.com/OpenOrienteering/mapper/releases/latest) |
-| dasselbe Tablet | freemapper-transfer | [freemapper.de/app](https://freemapper.de/app/) |
+| dasselbe Tablet | freemapper-transfer | [freemapper.de/de/app](https://freemapper.de/de/app/) |
 | Rechner mit Windows, macOS oder Linux | freemapper ab Version 0.40.0 | [Downloads von freemapper](https://github.com/HenryJobst/freemapper/releases/latest) |
 
 Auf dem Rechner zeigt `freemapper --version`, welche Version du hast. `freemapper update` holt die neueste.
@@ -31,7 +31,7 @@ die App im nächsten Abschnitt.
 Die App gibt es nicht bei Google Play, sondern als Datei bei GitHub. Je nach Hersteller sehen die Fenster etwas anders aus
 als hier.
 
-1. Öffne auf dem Tablet [freemapper.de/app](https://freemapper.de/app/) und lade die Datei `freemapper-transfer-….apk` der
+1. Öffne auf dem Tablet [freemapper.de/de/app](https://freemapper.de/de/app/) und lade die Datei `freemapper-transfer-….apk` der
    neuesten Version herunter.
 2. Tippe auf die fertige Datei, in der Meldung des Browsers oder in der Datei-App unter „Downloads“.
 3. Beim ersten Mal lässt Android das noch nicht zu. Tippe auf „Einstellungen“.

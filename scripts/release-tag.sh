@@ -14,7 +14,7 @@ tag=v$version
 if [ "${DRY_RUN:-false}" != true ]; then
   [ "${GITHUB_REF_NAME:-}" = "$tag" ] ||
     { echo "release-tag.sh: the tag ${GITHUB_REF_NAME:-(none)} does not match version $version" >&2; exit 1; }
-  for changelog in CHANGELOG.md CHANGELOG.en.md; do
+  for changelog in CHANGELOG.md CHANGELOG.de.md; do
     grep -qF "## [$version] - " "$changelog" || { echo "release-tag.sh: $changelog has no section for $version" >&2; exit 1; }
   done
 fi

@@ -1,64 +1,64 @@
 # freemapper-transfer
 
-[Website](https://freemapper.de) · [English version](README.en.md) · [Handbuch](docs/manual/de.md) · [Architektur](docs/architecture.md) · [Glossar](docs/glossary.md) · [Änderungen](CHANGELOG.md) · [Mitmachen](CONTRIBUTING.md)
+[Website](https://freemapper.de/) · [Deutsche Fassung](README.de.md) · [Manual](docs/manual/en.md) · [Architecture](docs/architecture.md) · [Glossary](docs/glossary.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
 <!-- badges:start -->
-[![Version](https://img.shields.io/github/v/release/HenryJobst/freemapper-transfer?label=Version)](https://github.com/HenryJobst/freemapper-transfer/releases/latest) [![Downloads](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/HenryJobst/freemapper-transfer/badges/downloads.json)](https://github.com/HenryJobst/freemapper-transfer/releases) [![Commits](https://img.shields.io/github/commit-activity/t/HenryJobst/freemapper-transfer?label=Commits)](https://github.com/HenryJobst/freemapper-transfer/commits/main) [![CI](https://img.shields.io/github/actions/workflow/status/HenryJobst/freemapper-transfer/ci.yml?branch=main&label=CI)](https://github.com/HenryJobst/freemapper-transfer/actions/workflows/ci.yml)
+[![version](https://img.shields.io/github/v/release/HenryJobst/freemapper-transfer?label=version)](https://github.com/HenryJobst/freemapper-transfer/releases/latest) [![downloads](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/HenryJobst/freemapper-transfer/badges/downloads.en.json)](https://github.com/HenryJobst/freemapper-transfer/releases) [![Commits](https://img.shields.io/github/commit-activity/t/HenryJobst/freemapper-transfer?label=Commits)](https://github.com/HenryJobst/freemapper-transfer/commits/main) [![CI](https://img.shields.io/github/actions/workflow/status/HenryJobst/freemapper-transfer/ci.yml?branch=main&label=CI)](https://github.com/HenryJobst/freemapper-transfer/actions/workflows/ci.yml)
 
 [![Tests](https://img.shields.io/badge/Tests-30-blue)](docs/tests.json) [![Kotlin LoC](https://img.shields.io/badge/Kotlin_LoC-2k%2B-blue)](app/src) [![Hygiene](https://img.shields.io/badge/Hygiene-11-brightgreen)](scripts/check.sh)
 
-[![Android](https://img.shields.io/badge/Android-8%2B-blue)](app/build.gradle.kts) [![ADRs](https://img.shields.io/badge/ADRs-13-blue)](docs/adr/README.md) [![Lizenz](https://img.shields.io/badge/Lizenz-AGPL--3.0--or--later-blue)](LICENSE)
+[![Android](https://img.shields.io/badge/Android-8%2B-blue)](app/build.gradle.kts) [![ADRs](https://img.shields.io/badge/ADRs-13-blue)](docs/adr/README.md) [![License](https://img.shields.io/badge/License-AGPL--3.0--or--later-blue)](LICENSE)
 <!-- badges:end -->
 
 <!-- claude-cost:start -->
-[![KI-Aufwand (Claude API): 0 $](https://img.shields.io/badge/KI--Aufwand%20%28Claude%20API%29-0%20%24-8A2BE2)](docs/ai-cost/history.csv)
+[![AI effort (Claude API): $0](https://img.shields.io/badge/AI%20effort%20%28Claude%20API%29-%240-8A2BE2)](docs/ai-cost/history.csv)
 <!-- claude-cost:end -->
-[Was die Zahl bedeutet](docs/ai-cost/README.md). Die App entsteht bisher in Sitzungen, die in freemapper gestartet wurden; ihr Aufwand zählt dort mit.
+[What the number means](docs/ai-cost/README.md). So far the app has been written in sessions started in freemapper, and its cost is counted there.
 
 [![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/HenryJobst)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-freemapper-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/freemapper)
 
-<p align="center"><a href="docs/manual/de.md"><img src="docs/manual/images/overview-de.webp" alt="Drei Tablets: Die App liest den QR-Code am Rechner, OpenOrienteering Mapper zeigt die Karte des Parks Sanssouci zum Zeichnen, die App bietet an, die geänderte Karte zurückzuschicken" width="860"></a><br><sub>Vom Rechner aufs Tablet und zurück. Ein Klick öffnet das <a href="docs/manual/de.md">Handbuch</a>. Karte: © OpenStreetMap-Mitwirkende (ODbL), © GeoBasis-DE/LGB 2025, dl-de/by-2-0, Daten geändert.</sub></p>
+<p align="center"><a href="docs/manual/en.md"><img src="docs/manual/images/overview-en.webp" alt="Three tablets: the app reads the QR code on the computer, OpenOrienteering Mapper shows the map of Sanssouci Park for drawing, the app offers to send the changed map back" width="860"></a><br><sub>From the computer to the tablet and back. Click to open the <a href="docs/manual/en.md">manual</a>. Map: © OpenStreetMap contributors (ODbL), © GeoBasis-DE/LGB 2025, dl-de/by-2-0, data changed.</sub></p>
 
-freemapper-transfer ist eine Android-App. Sie holt ein Projekt von [freemapper](https://github.com/HenryJobst/freemapper)
-vom Rechner auf das Tablet und schickt die geänderten Dateien zurück. Im Gelände zeichnest du mit
-[OpenOrienteering Mapper](https://www.openorienteering.org/apps/mapper/), am Rechner arbeitest du damit weiter.
+freemapper-transfer is an Android app. It fetches a [freemapper](https://github.com/HenryJobst/freemapper) project from
+the computer to the tablet and sends the changed files back. In the terrain you draw with
+[OpenOrienteering Mapper](https://www.openorienteering.org/apps/mapper/), and you go on with it at the computer.
 
-## Stand
+## Status
 
-Die [neueste Version](https://github.com/HenryJobst/freemapper-transfer/releases/latest) läuft ab Android 8; wie du sie
-installierst, steht im [Handbuch](docs/manual/de.md#installieren). Sie kann
+The [newest version](https://github.com/HenryJobst/freemapper-transfer/releases/latest) runs on
+Android 8 and newer; the [manual](docs/manual/en.md#installing) says how to install it. It can
 
-- sich per QR-Code oder mit Adresse und sechsstelligem Code mit dem Rechner verbinden;
-- das Projekt in den Ordner `OOMapper` holen, jedes Mal in einen neuen Unterordner;
-- nur die geänderten und neuen Dateien zurückschicken;
-- ein Projekt vom Tablet löschen, wenn alles davon auf dem Rechner ist.
+- connect to the computer by QR code, or with an address and a six-digit code;
+- fetch the project into the folder `OOMapper`, each time into a new subfolder;
+- send back only the changed and new files;
+- delete a project from the tablet once all of it is on the computer.
 
-Am Rechner braucht sie freemapper ab Version 0.40.0 mit dem Befehl `freemapper share`.
+On the computer it needs freemapper 0.40.0 or newer with the command `freemapper share`.
 
-Die App zeichnet nicht, führt gleichzeitige Änderungen nicht zusammen und braucht weder Cloud noch Google-Dienste.
-Eine Version für das iPad ist nicht geplant.
+The app does not draw or merge parallel changes, and it needs neither a cloud nor Google services. A version for the
+iPad is not planned.
 
-Sie ist nur für die Weiterbearbeitung mit OpenOrienteering Mapper gedacht. Die von freemapper erzeugte
-OCAD-Datei bearbeitest du mobil stattdessen mit der OCAD App weiter.
+It is only for going on in OpenOrienteering Mapper. The generated OCAD file
+is edited on mobile devices with the OCAD App instead.
 
-## Bauen
+## Building
 
-Nötig sind ein JDK ab Version 21 und das Android SDK 36.
+You need a JDK 21 or newer and the Android SDK 36.
 
 ```sh
 ./gradlew ktlintCheck lintDebug testDebugUnitTest assembleDebug
 ```
 
-Die APK liegt danach in `app/build/outputs/apk/debug/`. Alles Weitere steht in [CONTRIBUTING.md](CONTRIBUTING.md).
+The APK is then in `app/build/outputs/apk/debug/`. [CONTRIBUTING.md](CONTRIBUTING.md) has the rest.
 
-## Die Suite
+## The suite
 
-- [freemapper](https://github.com/HenryJobst/freemapper) erstellt die Grundkarte aus amtlichen Geodaten und OpenStreetMap.
-- freemapper-transfer bringt sie auf das Tablet und zurück.
-- [freemapper-courseplan](https://github.com/HenryJobst/freemapper-courseplan) plant Bahnen auf der Karte.
-- [freemapper-print](https://github.com/HenryJobst/freemapper-print) macht daraus druckfertige Kartenblätter.
+- [freemapper](https://github.com/HenryJobst/freemapper) makes the base map from official geodata and OpenStreetMap.
+- freemapper-transfer takes it to the tablet and back.
+- [freemapper-courseplan](https://github.com/HenryJobst/freemapper-courseplan) plans courses on the map.
+- [freemapper-print](https://github.com/HenryJobst/freemapper-print) turns them into sheets ready to print.
 
-## Lizenz
+## License
 
-[AGPL-3.0-or-later](LICENSE). Die Lizenzen der verwendeten Bibliotheken stehen in [THIRD_PARTY.md](THIRD_PARTY.md).
+[AGPL-3.0-or-later](LICENSE). [THIRD_PARTY.md](THIRD_PARTY.md) lists the licenses of the libraries.

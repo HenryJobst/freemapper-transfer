@@ -1,27 +1,31 @@
-# Änderungen
+# Changelog
 
-[English version](CHANGELOG.en.md)
+[Deutsche Fassung](CHANGELOG.de.md)
 
-Hier stehen alle wichtigen Änderungen an freemapper-transfer, die neueste zuerst. Das Format folgt
-[Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
+All notable changes to freemapper-transfer, newest first. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unveröffentlicht]
+## [Unreleased]
 
-### Dokumentation
+### Documentation
 
-- Unterstützen geht jetzt auch über [Ko-fi](https://ko-fi.com/freemapper), ohne GitHub-Konto.
-- README und Handbuch sagen jetzt, dass die App nur für die Weiterbearbeitung mit OpenOrienteering Mapper gedacht ist.
+- You can now also support the project through [Ko-fi](https://ko-fi.com/freemapper), without a GitHub account.
+- The README and the manual now say that the app is only for going on in OpenOrienteering Mapper.
+
+### Changed
+
+- English comes first: `README.md`, `CHANGELOG.md` and the other documents are English, German is in `X.de.md`.
 
 ## [0.1.0] - 2026-12-28
 
-Die erste Version.
+The first version.
 
-### Hinzugefügt
+### Added
 
-- Die App holt ein Projekt vom Rechner in den Ordner `OOMapper`, jedes Mal in einen neuen Unterordner, und prüft jede Datei.
-- Sie schickt die geänderten und neuen Dateien zurück und sagt, was der Rechner damit gemacht hat.
-- Ein Projekt lässt sich vom Tablet löschen, sobald alles davon auf dem Rechner ist.
-- Einmal am Tag fragt sie bei GitHub nach einer neuen Version. Das lässt sich im Menü abschalten.
-- Die App liest die Adresse des Rechners aus einem QR-Code, mit eingebautem Scanner. Ohne Kamera lässt sie sich
-  eintippen, zusammen mit dem sechsstelligen Code. Angenommen werden nur Adressen aus dem lokalen Netz.
-- README und Handbuch zeigen Bilder der App, die README außerdem Downloads, Codezeilen und KI-Aufwand.
+- The app fetches a project from the computer into the folder `OOMapper`, each time into a new subfolder, and checks every file.
+- It sends the changed and new files back and says what the computer did with them.
+- A project can be deleted from the tablet once all of it is on the computer.
+- Once a day it asks GitHub for a new version. The menu has a switch for that.
+- The app reads the address of the computer from a QR code with its own scanner. Without a camera you can type it together with the six-digit code. Only
+  addresses of the local network are accepted.
+- README and manual show pictures of the app; the README also shows downloads, lines of code and AI cost.

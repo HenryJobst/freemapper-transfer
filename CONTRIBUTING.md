@@ -1,23 +1,23 @@
-# Mitmachen
+# Contributing
 
-[English version](CONTRIBUTING.en.md)
+[Deutsche Fassung](CONTRIBUTING.de.md)
 
-Fehler und Wünsche gehören in die [Issues](https://github.com/HenryJobst/freemapper-transfer/issues), auf Deutsch oder
-Englisch. Bei einem Fehler helfen die Version der App, das Gerät mit seiner Android-Version und der genaue Text der
-Meldung. Lass die Adresse mit dem Zugangsschlüssel weg.
+Report bugs and wishes in the [issues](https://github.com/HenryJobst/freemapper-transfer/issues), in German or English.
+For a bug, the version of the app, the device with its Android version and the exact text of the message help. Leave out
+the address with the access key.
 
-## Änderungen einreichen
+## Sending a change
 
-Wie die App aufgebaut ist, steht auf Englisch in der [Architektur](docs/architecture.md).
+The [architecture](docs/architecture.md) describes how the app is built.
 
-Besprich eine größere Änderung vorher in einem Issue. Danach:
+Discuss a larger change in an issue first. Then:
 
-1. Lege einen Branch an und halte die Änderung klein.
-2. Schreibe Tests für die Logik. Sie laufen ohne Gerät mit `./gradlew testDebugUnitTest`.
-3. Sieh dir geänderte Bildschirme hell, dunkel, mit großer Schrift und in beiden Sprachen an. Die Gestaltung
-   beschreibt [DESIGN.md](DESIGN.md).
-4. Trage die Änderung in `CHANGELOG.md` und `CHANGELOG.en.md` ein.
-5. Lass die Prüfungen laufen und öffne einen Pull Request:
+1. Make a branch and keep the change small.
+2. Write tests for the logic. They run without a device with `./gradlew testDebugUnitTest`.
+3. Look at every screen you changed in light and dark, with large type and in both languages.
+   [DESIGN.md](DESIGN.md) describes the design.
+4. Add the change to `CHANGELOG.md` and `CHANGELOG.de.md`.
+5. Run the checks and open a pull request:
 
 ```sh
 ./gradlew ktlintFormat ktlintCheck lintDebug createDebugUnitTestCoverageReport
@@ -25,19 +25,19 @@ scripts/check.sh
 scripts/check.sh coverage
 ```
 
-`scripts/check.sh` braucht [typos](https://github.com/crate-ci/typos) und [lychee](https://lychee.cli.rs). Mit
-`lefthook install` laufen die Prüfungen vor jedem Commit.
+`scripts/check.sh` needs [typos](https://github.com/crate-ci/typos) and [lychee](https://lychee.cli.rs). After
+`lefthook install` the checks run before every commit.
 
-## Sprachen
+## Languages
 
-Code, Kommentare und die [Entscheidungen](docs/adr/README.md) sind Englisch. README, Handbuch, Changelog und die Texte
-der App gibt es auf Deutsch und Englisch. Wenn du nur eine Sprache kannst, schreib es in den Pull Request; die andere
-ergänzen wir. Neue Fachbegriffe kommen zuerst ins [Glossar](docs/glossary.md).
+Code, comments and the [decisions](docs/adr/README.md) are in English. README, manual, changelog and the texts of the
+app exist in German and English. If you know only one of them, say so in the pull request and we add the other. New
+terms go into the [glossary](docs/glossary.md) first.
 
-Eine weitere Sprache für die App besteht aus einer Datei: Kopiere `app/src/main/res/values/strings.xml` nach
-`values-<Sprachcode>/strings.xml` und übersetze die Texte.
+Another language for the app is one file: copy `app/src/main/res/values/strings.xml` to
+`values-<language code>/strings.xml` and translate the texts.
 
-## Lizenz deiner Beiträge
+## License of your contributions
 
-Beiträge stehen unter der Lizenz des Projekts, [AGPL-3.0-or-later](LICENSE). Übernimm nur Code, dessen Lizenz dazu passt,
-und nenne die Quelle.
+Contributions are under the license of the project, [AGPL-3.0-or-later](LICENSE). Take over only code whose license
+fits, and name its source.

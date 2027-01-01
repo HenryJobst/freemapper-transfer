@@ -89,7 +89,7 @@ jobs:
           set -euo pipefail
           {
             # This version's section of the changelog.
-            awk -v head="## [${TAG#v}]" 'index($0, head) == 1 { found = 1; next } found && /^## \[/ { exit } found' CHANGELOG.en.md
+            awk -v head="## [${TAG#v}]" 'index($0, head) == 1 { found = 1; next } found && /^## \[/ { exit } found' CHANGELOG.md
             echo
             echo "Download \`freemapper-transfer-$TAG.apk\` on the tablet and open it; Android 8 or newer. The"
             echo "[manual](https://github.com/$GITHUB_REPOSITORY/blob/$TAG/docs/manual/en.md) ([Deutsch](https://github.com/$GITHUB_REPOSITORY/blob/$TAG/docs/manual/de.md)) describes the steps."
