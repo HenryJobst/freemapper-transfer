@@ -9,6 +9,7 @@ Hier stehen alle wichtigen Änderungen an freemapper-transfer, die neueste zuers
 
 ### Dokumentation
 
+- Die READMEs verlinken die freemapper-Konten auf Instagram und Facebook.
 - Die beiden Badges für GitHub Sponsors und Ko-fi in der README sind jetzt einer: „Unterstützen: GitHub Sponsors · Ko-fi“.
 - Unterstützen geht jetzt auch über [Ko-fi](https://ko-fi.com/freemapper), ohne GitHub-Konto.
 - README und Handbuch sagen jetzt, dass die App nur für die Weiterbearbeitung mit OpenOrienteering Mapper gedacht ist.

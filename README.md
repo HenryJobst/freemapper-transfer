@@ -15,7 +15,7 @@
 <!-- claude-cost:end -->
 [What the number means](docs/ai-cost/README.md). So far the app has been written in sessions started in freemapper, and its cost is counted there.
 
-[![Support via GitHub Sponsors or Ko-fi](https://img.shields.io/badge/Support-GitHub%20Sponsors%20%C2%B7%20Ko--fi-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/HenryJobst/freemapper#support-the-project)
+[![Support via GitHub Sponsors or Ko-fi](https://img.shields.io/badge/Support-GitHub%20Sponsors%20%C2%B7%20Ko--fi-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/HenryJobst/freemapper#support-the-project) [![freemapper on Instagram](https://img.shields.io/badge/Instagram-%40freemapper-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/freemapper/) [![freemapper on Facebook](https://img.shields.io/badge/Facebook-freemapper-0866FF?logo=facebook&logoColor=white)](https://www.facebook.com/profile.php?id=61598306338862)
 
 <p align="center"><a href="docs/manual/en.md"><img src="docs/manual/images/overview-en.webp" alt="Three tablets: the app reads the QR code on the computer, OpenOrienteering Mapper shows the map of Sanssouci Park for drawing, the app offers to send the changed map back" width="860"></a><br><sub>From the computer to the tablet and back. Click to open the <a href="docs/manual/en.md">manual</a>. Map: © OpenStreetMap contributors (ODbL), © GeoBasis-DE/LGB 2025, dl-de/by-2-0, data changed.</sub></p>
 
